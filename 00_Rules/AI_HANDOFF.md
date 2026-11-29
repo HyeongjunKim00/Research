@@ -1,5 +1,27 @@
 # AI Handoff
 
+## ⭐ 최신 상태 (2026-11-25) — 여기부터 읽을 것
+이 아래 11-06~11-19 섹션은 과거 이력. 많은 "미완료/차단요인"은 이미 해결됨.
+
+**완료:**
+- **B200 단일 config 런처 제작됨** (11-19 핸드오프의 핵심 미완료 항목 해결). `B200_Model/run_b200_*.ps1` 계열 = 패치/lid검증 제거한 build→solve→post→hotcolumn→resistance 런처. `Wait-Driver`(done-file 폴링) + skip-if-done 멱등성.
+- **원격 동기화 방식 확정:** 이 머신(`C:\Research`)에서 scp로 원격 랩 PC `E:\0_DSIL_Member\Hyeongjun\Research\...\Icepak`에 푸시. ssh 별칭 `shuttle`(실제 호스트/계정은 로컬 `~/.ssh/config`에만, 리포 미포함 — `SETUP.md` 참조). AEDT solve는 RDP 대화형 세션에서 사용자가 `RUN_*.bat` 트리거.
+- **면적×냉각 스윕 30셀 완료:** SIDE {60,75,90,105,120}mm × H_TOP {1000,5000,10000,15000,30000,50000}, t_lid=3mm 고정, T_amb=45°C. 전력 1068W(GPU 414×2 + HBM 30×8). 결과 → `Runs/area_HxSIDE.csv`(리포에 포함됨).
+- **리포트 번들 생성:** baseline=75mm/H15000/3mm (GPU 95.8°C, HBM 102.8°C) 고정 → HTC 스윕 / 면적 스윕 / 열저항 분해. matplotlib PNG 10 + README + 원본 CSV + `make_bundle.py`. 저장 위치는 Dropbox 개인 미팅폴더(공개 리포 제외). 재생성용 데이터·스크립트는 리포에 있음.
+
+**핵심 결과:** 스프레더 면적은 **약냉각에서만** 강한 레버(crossover ~H=1e4). 현실 DLC(H=15000)에선 라미네이트 풋프린트(75mm) 초과 오버행 무의미. HBM>GPU인 이유 = HBM의 지배 저항이 **칩 내부(스택) 34.7°C**로 패키지 냉각·스프레더로 개선 불가 → 강냉각 리미터.
+
+**집계 결과 CSV (리포 `.../Icepak/Runs/`):** `area_HxSIDE.csv`(30셀 면적×HTC), `grid_HxLID.csv`(두께×HTC), `resistance_raw_grid.csv`(42셀 층별 열저항 원본).
+
+**다음 후보 (미착수, 사용자 지시 대기):**
+1. `resistance_raw_grid.csv`로 교수님 열저항 trade-off 분석 정리.
+2. 리포트 번들 → PPT 슬라이드 배치(261119 덱 스타일).
+3. (보류) Origin 그래프 복제 — H=50000 패널의 y=90 기준선이 COM으로 제거 안 됨. 사용자가 GUI에서 더블클릭→Delete 필요. 사용자가 Origin 작업 손절 선언함(matplotlib로 전환).
+
+**다른 컴퓨터에서 이어받기:** 이 리포를 clone/pull → `C:\Research`(또는 임의 경로)에서 새 Claude Code 세션 → 이 핸드오프 + `Research_Log.md` 읽고 재개. 단, **Claude Code 대화기록·메모리는 리포에 없음**(로컬 `~/.claude`). 원격 AEDT 쓰려면 새 머신에 `~/.ssh/config`의 `shuttle` 블록 재설정 필요(SETUP.md).
+
+---
+
 ## 현재 상태
 작업 프로젝트는 `P10_CoolingSimulation` (첨단 패키징 열 시뮬레이션). IEDM 2025 Chen et al. 2.5D baseline(Fig. 2)을 Ansys Icepak(AEDT 2026 R1)에 재현하고 후속 파라미터 연구를 수행 중이다. 대용량 Ansys 원본 파일은 공개 저장소에 포함하지 않으며, 이 저장소에는 규칙·텍스트 연구 기록·공유 가능한 분석 자료만 보관한다.
 
