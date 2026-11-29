@@ -13,6 +13,8 @@
 
 **집계 결과 CSV (리포 `.../Icepak/Runs/`):** `area_HxSIDE.csv`(30셀 면적×HTC), `grid_HxLID.csv`(두께×HTC), `resistance_raw_grid.csv`(42셀 층별 열저항 원본).
 
+**⭐ 모델 상수 단일 소스:** `20_Projects/P10_CoolingSimulation/01_Simulation/Icepak/B200_Model/MODEL_SPEC.md` — 치수·스택업·두께·k·발열맵(배경 50%, NVLink 제거)·200µm 높이차·경계조건(바닥=단열, H_BOTTOM은 미적용/진단값)·sweep knob을 `b200_2die_8hbm.py`에서 1:1 추출해 박제함. **상수를 바꾸면 이 문서를 같은 변경에서 반드시 갱신**(다른 AI 공유용). 전수 좌표는 `python b200_2die_8hbm.py` → `hbm_gpu_2p5d_geometry.csv`.
+
 **다음 후보 (미착수, 사용자 지시 대기):**
 1. `resistance_raw_grid.csv`로 교수님 열저항 trade-off 분석 정리.
 2. 리포트 번들 → PPT 슬라이드 배치(261119 덱 스타일).
