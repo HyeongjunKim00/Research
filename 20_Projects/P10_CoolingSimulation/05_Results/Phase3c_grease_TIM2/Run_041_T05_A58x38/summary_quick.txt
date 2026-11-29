@@ -1,0 +1,1 @@
+﻿Run_041_T05_A58x38: GPU_peak=76.95  GPU_min=36.44  HBM_base=59.67  model_min=20.48  (lid=0.5mm area=58.0x38.0)

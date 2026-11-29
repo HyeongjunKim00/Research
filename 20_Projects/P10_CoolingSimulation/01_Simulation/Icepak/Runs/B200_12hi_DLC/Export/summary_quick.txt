@@ -1,0 +1,1 @@
+﻿B200_12hi_DLC: GPU_peak=95.84  HBM_peak=102.82  model_min=47.58

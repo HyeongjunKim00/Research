@@ -79,8 +79,181 @@ AEDT 실행 주의: `ansysedt -ng`는 (1) **대화형 데스크톱 세션 필요
 2. 새 Codex 대화에서 `00_Rules`의 공통 지침과 이 파일, `20_Projects/P10_CoolingSimulation/README.md`, `Research_Log.md`를 읽도록 요청한다.
 3. 대화 기록이 기기 사이에 보이지 않더라도 이 핸드오프와 연구 로그를 기준으로 이어간다. 대용량 Ansys 원본은 저장소에 없으므로 실행이 필요하면 승인된 연구실 저장 위치에서 별도로 접근한다.
 
+## 2026-11-18 HBM/GPU Icepak 공개 입력자료 보고서 상태
+- 최신 요청은 기존 문서의 “검토”가 아니라 Icepak에서 HBM/GPU geometry를 구성할 수 있도록 공개 구조·발열·층별 directional k 자료를 넓게 모아 보고서로 만드는 것이었다. 사용자 지시에 따라 새 문서에서는 HBM2 관련 내용/수치/출처를 전부 제외했다.
+- 산출물: `20_Projects/P10_CoolingSimulation/05_Reports/HBM_GPU_Icepak_구조_발열_열물성_공개자료_조사_2026-11-18.docx` 및 `.md`; claim/source register는 `research_notes/HBM GPU Icepak 입력자료 조사/source_register.md`.
+- 보고서에는 HBM3/HBM4 JEDEC 외형(공개본, 정식 copy 대조 필요), ECTC 2023 HBM3 proxy, IEDM 2025 18개 등가 layer의 thickness/kx-ky/kz, GPU/HBM power scenarios, BEOL/µbump/bond/TIM 측정 근거, HTC/coldplate 모델링과 미공개 입력 목록을 수록했다.
+- evidence boundary: IEDM layer table은 paper model input; ECTC 14°C는 특정 HBM3 proxy test vehicle/process comparison; accelerator TBP/TDP는 die-only heat source가 아님; vendor thermal percentages는 material k가 아님. 상용 제품별 내부 thermal tensor, cured MUF/NCF k and BLT distribution, die-resolved power map은 공개자료로 닫히지 않았다.
+- DOCX 구조 검사는 통과(9 tables, IEDM layer table 18 rows; excluded-generation token absent). `soffice.exe`가 없어 render QA 실패, Word page visuals not verified. 후속 작업 전 렌더러 가능한 환경에서 눈으로 확인하는 것이 좋다.
+- 현재 저장소 루트 `TODO.md`는 없음으로 확인. 최신 우선순위는 특정 상용 branch의 HBM3 vendor/process/stack count와 HBM4 vendor/process/stack count를 먼저 확정하고, 사용자 보유 JEDEC 정식본 note/revision을 확인한 뒤 exact geometry/provenance register를 만드는 것.
+
+## 2026-11-18 SK hynix 5-stage roadmap update
+- 사용자가 준 5-stage package roadmap를 앞선 HBM/GPU Icepak 보고서와 source register에 추가했다. Stage 4: 12-high / chip 35 µm / uBump pitch 20 µm / C2C BLT 13 µm / normalized resistance 0.68 / MUF k 미제공.
+- 해석은 “12-high roadmap point”로 한정한다. 12-high는 HBM3에 맞지만 세대에 고유하지 않으며 HBM3E와 HBM4도 12-high 구성이 존재한다. Exact original SK hynix slide/source page and stage-to-generation legend remain unidentified. Avoid stating “Stage 4 = HBM3” as a verified mapping; it can be used provisionally as a geometry scenario for HBM3 12Hi.
+- R4/R1=0.68 (32% lower than Stage 1) is a relative ratio only, assuming same definition/conditions. No absolute K/W or area-normalized R'' can be extracted without baseline resistance and reference planes/area. Since all roadmap variables co-vary, this cannot isolate die-thickness or bump-pitch effects. Do not fill Stage 4 MUF k using Stage 3's 1.1 W/m·K.
+- Updated report: `20_Projects/P10_CoolingSimulation/05_Reports/HBM_GPU_Icepak_구조_발열_열물성_공개자료_조사_2026-11-18.docx` and `.md`; evidence notes in `research_notes/HBM GPU Icepak 입력자료 조사/source_register.md`. Check latest Research_Log entry for source links and QA.
+- User then explicitly instructed to set Stage 4 MUF k to 1.1 W/m·K. This is applied in the report and source register as a carried-over Stage 3 value / modeling assumption, not as a Stage 4 published measurement. The current Stage 4 scenario is 12-high, 35 µm die, 20 µm pitch, 13 µm C2C BLT, k_MUF=1.1 W/m·K assumption, normalized R=0.68. Icepak was not run for this document-only update.
+
+## 2026-11-15 layer inventory 대조 상태
+- IEDM Fig.2(c)의 18개 층/계면 이름·두께·in-plane/cross-plane k를 `Research_Log.md` 2026-11-15 항목에 정리. 구조의 큰 틀(GPU와 HBM이 나란히 Si interposer 위, package substrate 아래)은 실제 2.5D 구조와 부합하나, 이 표는 homogenized thermal model이지 특정 상용 GPU/HBM의 완전한 process cross-section이 아님.
+- 핵심 불일치: 논문 표의 hybrid bond/2µm와 달리 공유 Run_008 script는 GPU/HBM-base↔interposer에 40µm bump, DRAM 사이에 15µm microbump를 사용하고 DRAM Si 두께도 28µm 및 top 156µm로 바꾼 variant이며 report에 no hybrid bonding이라고 명시. TIM2도 추가돼 있으므로 이것을 IEDM frozen baseline이라고 부르지 말 것.
+- 다음 검증 단계는 원문 설명과 script를 layer별로 diff해 논문 baseline config를 동결하는 것. 실제 HBM 제품/세대별 bonding·mold·underfill은 다를 수 있으므로 범용 구조와 특정 figure 가정을 구분한다.
+
 ## 2026-11-14 다음 작업의 구체 시작점
 - 사용자가 IEDM baseline layer-by-layer 물리 모델의 근간을 묻고, 이 검증을 우선 시작하길 희망.
 - 다음 시작: frozen IEDM baseline과 후속 modified model을 분리한 model-contract / layer inventory 작성. 핵심 식 steady conduction ∇·(K∇T)+q'''=0, interface ΔT=q''R'', convection q''=h(Ts−T∞), 전역 에너지수지.
 - 공유 Run_008_Reference script 현재 포함 TIM2=40µm,k5.2 및 HTC@TIM2 top surface; 이를 original IEDM Fig.2(c) representation과 혼동 금지. 기존 baseline에선 DRAM microbump 변경도 발생. 검증 전 baseline config를 고정해야 함.
 - 이후 layer deep dive는 ΔT budget/sensitivity와 data availability로 선택. TIM1은 현 phase result에서 GPU ΔT의 약39%로 model-based candidate, not independently validated. BEOL RVE는 별도 multiscale work package.
+
+## 2026-11-15 Samsung HBM thermal model literature check
+- User-requested iTherm 2022 and ECTC 2023 papers reviewed for transfer to IEDM GPU–HBM layer/property verification. Notes saved at `research_notes/Samsung HBM thermal modeling methods/hbm_thermal_models.md`; concise project record appended to `Research_Log.md`.
+- Evidence level: iTherm and ECTC IEEE abstracts/metadata only; no accessible full conference PDF verified. IEEE HIR 2023 §2.10 gives an official summary of iTherm's detailed BEOL/joint cookie model → layer effective-k extraction with 3D heat flow → integrated HBM model and test validation. It reports ~97% but wording differs from the iTherm abstract; error metric/conditions remain unknown.
+- ECTC official abstract reports TC joint resistance 35% below MR due to lower joint thickness; HCB joint resistance “almost zero” is qualitative. No absolute R, geometry, method, or operating conditions. Do not apply 35% or zero directly to IEDM hybrid-bond or current microbump layers.
+- Next useful step if full text becomes available: recover extraction/evaluation method, test vehicle and sensing, exact boundary/power/stack conditions, and uncertainty; then map only method to the frozen IEDM baseline, not the numeric results.
+
+## 2026-11-15 Samsung HBM thermal methods scan
+- Completed source scan and wrote `research_notes/Samsung HBM thermal modeling methods/validation_methods.md`.
+- Key result: 2023 TTV work is transient mobile AP modeling (ETC/RC, abstract-reported 95.6% DTMST); 2024 custom HBM work is simulation-only by accessible abstract; 2026 ECTC work is GPU-server 2.5D TTV experimental platform with heaters/sensors and TCB/HCB + air/liquid comparison. No accessible abstract discloses a defensible calibration/holdout split or uncertainty budget.
+- Applicability to P10: 2026 is a useful system-level validation design precedent but cannot validate IEDM layer-specific k or interface R from abstract-only evidence. Keep steady-state package observables distinct from transient DTMST. See note for linked primary records and explicit gaps.
+- Outstanding: acquire/review full texts, beginning with 2026 and 2023, to extract sensor locations, power/cooling test matrix, uncertainty, fitted parameters and independent validation conditions. Existing IEDM baseline-vs-Run_008 model distinction remains; do not treat these external studies as resolution of that configuration question.
+
+## 2026-11-15 effective thermal network literature review
+- Completed review of Jaechoon Kim coauthored substrate-property papers; detailed, cited note: `research_notes/Samsung HBM thermal modeling methods/network_and_effective_models.md`.
+- Main finding: 2025 Access ETNM+CNN is a pattern-specific 2D Cu/FR4 ETC accelerator with 12-directional/diagonal cell network; via-linked 3D is explicitly excluded. It predicts effective properties from image pattern with fixed material k and steady Fourier/FEM labels; it is not a BEOL/TIM constitutive model or direct property measurement.
+- Validation boundary: experimental IR/Peltier check exists for selected PCB pieces, while published R² is primarily comparison to FEM. Independent process-family holdout and uncertainty calibration are not established in inspected text. 2025 ECTC only abstract reviewed and the exact user-cited 2026 cold-plate title has no independently located primary record/DOI; do not repeat claims without original source.
+- Research relevance: use the network/CNN as a possible acceleration layer for validated BEOL RVE tensor homogenization, with BEOL interface/size effects treated explicitly and held-out routing geometries; develop TIM joint impedance separately via measurements. Effective property replacement must avoid double counting.
+- Next useful step only if needed for current modeling work: locate ECTC full text and DOI/source for the 2026 title; otherwise return to frozen baseline/property provenance and lab-specific measurement plan.
+
+## 2026-11-15 Samsung HBM thermal modeling synthesis
+- Completed requested report: `reports/Samsung HBM thermal modeling methods.md`.
+- The cited Samsung-affiliated work is useful as method precedent only: detailed-to-effective layer modeling, separate joint resistance, TTV/compact model validation. It does not independently validate IEDM's layer-specific properties or justify copying reported percentages.
+- Source access varies: full text for 2022/2025 IEEE Access substrate studies; abstracts/metadata for iTherm 2022, ECTC 2023 joint/AP, ECTC 2024 custom HBM, ECTC 2025 3D network, and ECTC 2026 GPU-server study. IEEE HIR provides an official summary of iTherm, not a substitute for its paper.
+- Next concrete task: create a frozen IEDM baseline versus modified Run_008 layer/interface model-contract diff, then pick one interface coupon and a separate multi-location TTV holdout. Preserve unresolved paper metric definitions and experimental uncertainty as unknown.
+- Laminate terminology/thermal resistance (2026-11-15): Fig.2(c) “Laminate” is interpreted as the package organic substrate, not the motherboard PCB and not one build-up sublayer. Motherboard/BGA are not explicit solids in this reduced model; h=200 W/m²K is applied directly to the laminate bottom as an idealized board/air-side boundary. Using t=0.3mm and isotropic k=13 W/mK gives R''z=2.31e-5 m²K/W, Rz=0.00546 K/W over 65×65mm², lateral sheet resistance ≈256 K/W per square; same-area h=200 convection R≈1.183 K/W, so this modeled bottom path is convection-dominated. Derivation and caveats are in Research_Log.md.
+- New proposed first bottom-up model (2026-11-15): periodic RVE around repeated HBM bonding joint, potentially with half-die buffer regions on each side. Model the real composite (Cu bump/pad + underfill/NCF or hybrid-bond Cu/dielectric + interfaces), not “Cu bump k” alone. Important output distinction: whole sandwich k_eff includes the die buffer halves; if die are also explicit in package model, that would double-count. Prefer reporting joint R'' between defined joint reference planes and/or clearly named sandwich-equivalent k_eff. Need actual pitch/geometry/process data, then periodic side BC, cross-plane/in-plane homogenization, mesh/RVE convergence, and independent coupon/TTV validation. Benchmark methods against full iTherm 2022 paper; numerical k_eff alone is not experimental validation. Details/references in Research_Log.md 2026-11-15 RVE entry.
+- 2026-11-15: compiled public starting values for silicon/TSV/BEOL/microbump in `20_Projects/P10_CoolingSimulation/References/HBM_microstructure_reference_values.md`. Examples: HBM in-plane memory-layer k≈140 and whole-stack k_eff≈100/7 (in-plane/through-plane); a specific 20Hi simulation TSV pitch40µm, d6µm, liner0.5µm, Si45µm; measured BEOL layer effective k≈1–2 across 28–3nm nodes; measured bump d≈25µm, pitch50/71/100µm, height≈16.1µm, joint R'' 8/15.5/19 °C·mm²/W. These are not universal values. iTherm 2022 full paper is still needed to identify exact geometry, extraction BCs, and its accuracy metric.
+- Continued reference-value work added example FEA material inputs (Si 148, Cu 400, Ni 90, solder 48, NCF 0.2 W/mK; alternate study NCF 0.5/solder 58) and an input register for a screening microbump RVE. These are paper-specific simulation values, not measured universal values. Do not mix dimensions/materials across TC-NCF and MR-MUF; choose which process family the cell represents before geometry creation. iTherm HIR schematic lacks exact dimensions, so full paper/author slides remain the priority source gap.
+
+## 2026-11-15 TIM2와 IEDM 냉각 경계 해석
+- 실제 lid–coldplate 접합에는 보통 TIM2/contact interface가 필요하다는 사용자 지적에 동의. 다만 IEDM의 “convection applied to lid surface, h=30,000”은 coldplate와 TIM2를 명시적으로 그린 모델이 아니라 lid 표면에 냉각을 lump한 단순 경계로 읽어야 한다. 본문 인용만으로 TIM2가 h에 포함됐는지 확정 불가.
+- `Run_008_Reference`는 lid 위 TIM2=40µm, k=5.2 W/mK 추가 후 그 위에 h=30,000 적용한 modified physical-stack case이며, IEDM baseline reproduction과 구별한다.
+- 같은 면적 1D 직렬 저항의 조건부 예시에서 R''TIM2=7.69e-6, R''film=3.33e-5 m²K/W, h_eff≈24,375 W/m²K. 접촉저항과 coldplate spread는 제외.
+- 근거/해석 상세는 P10 `Research_Log.md` 2026-11-15 TIM2 절. Coldplate/TIM 구성은 topology-dependent이며 IBM lid-integral coldplate 사례는 TIM2 제거가 가능한 예를 보인다. 다음에는 paper reference [5] 원문을 확인해 h가 fluid-side인지 system-effective인지 분리한다.
+
+## 2026-11-15 IEDM layer property matrix completed
+- New durable artifact: `20_Projects/P10_CoolingSimulation/References/IEDM_layer_property_verification_matrix.md`. It maps all 17 IEDM Fig.2(c) layers to IEDM thickness/k, public measured or structure-specific literature values, and a specific detailed-model/measurement validation route.
+- Core finding: several values have useful independent analogues, but none of the analogues should be silently substituted across different HBM process generations or layer definitions. HBM 3ω/X-ray work gives memory-layer in-plane k=140±13 and bump-layer through-plane k≈2; 2025 IEDM layer-resolved BEOL measurement reports 1–2 for many layers; hybrid-bond work reports relative joint resistance; 2026 ASME TTV contrasts Si ~150 with organic substrates ~0.3–1.4 W/mK.
+- Priority uncertainty items: laminate 13, uBump cross-plane 19.28, TIM 9.71, GPU FEOL 7.9, BSPDN 83/71. Treat these as provenance/definition questions, not demonstrated errors.
+- Next step: read IEDM reference sources/provenance for each Fig.2(c) input; then select one bonding process (retain microbump baseline or branch to hybrid bond) and specify RVE geometry/reference planes/BC before building it. No solver run performed.
+
+## 2026-11-18 외부 입력 보고서 v2 audit — source status update
+- Reviewed user-provided Downloads report against our IEDM property matrix and primary sources. Report is a useful evidence map and responsibly marks many gaps, but not ready as a single realistic HBM–GPU Icepak deck: it combines HBM2 measured teardown, HBM3E manufacturer announcements, HBM4 secondary reports, and distinct chiplet FEA/test vehicles.
+- Critical correction: Chalise & Cahill arXiv:2303.06785, which our earlier notes treated as a measured HBM thermal-property reference, is withdrawn. The arXiv record says the X-ray tomography scale bar was wrong and the analyzed structure lengths were wrong. The cited manuscript also states total stack thickness 700µm while reported layers (120+3×80+150 + 4×65µm interfaces) sum to 770µm. Mark die/gap geometry and thickness-derived conductivity values (140, 2, 100/7 W/mK) provisional until corrected source/author confirmation. Updated both reference matrices accordingly; do not use as calibration truth.
+- Confirmed primary-spec examples: Micron HBM3E brief states form factor 11×11×0.72mm and (T_{OPER}=0–105°C); it is operating-temperature spec, not universal junction/throttle limit. Samsung official HBM3E 12H announcement says 7µm chip-to-chip gap; do not equate this automatically with neat polymer/NCF BLT. Feng et al. 2024 2.5D chiplet model's 5.2 TIM/5 W/mK bump/60µm bump layer/200µm interposer are its scenario inputs, not HBM product measurements. MFIT abstraction errors compare detailed-vs-homogenized simulation, not validation against physical hardware.
+- Next required move for physical realism: select target package/process family (IEDM reconstruction vs specific commercial stack), then use one internally consistent geometry/power/cooling set; verify highest-impact uncertain inputs by coupon/TTV or documented provenance. Keep incompatible process generation values as separate variants.
+
+## 2026-11-18 사용자 결정: 상용 HBM3/HBM4 모델을 우선
+- 목표 구조: 현실적인 상용 HBM 기준. HBM3와 HBM4 각각 별도 세대 모델로 만들고 구세대 HBM2 자료를 geometry baseline으로 섞지 않는다.
+- 표준 identifiers checked online: HBM3 JESD238B.01 (2025-04 revision); HBM4 JESD270-4 (2025). Extracted standard tables indicate HBM3 4/8/12-Hi 720µm nominal (695–745µm), HBM3 16-Hi TBD; HBM4 4/8/12/16-Hi 775µm nominal (750–800µm). Verify against user's licensed copies and revision/notes before freezing.
+- JEDEC does not provide all thermal inputs or vendor process microstructure. Treat standard envelope/footprint/bump map as constraints; source bonding and layer internals from target vendor/process publications or mark them as assumptions/sensitivity/RVE targets.
+- Next: prepare an HBM3 vs HBM4 standards extraction table (stack height, footprint/dimensions, stack count/base-die definition, bump map, revision), then select comparable target stacks and define same GPU/cooling/power comparison envelope. Keep public product specs distinct from unpublished process inputs.
+- Source links and scope in P10 `Research_Log.md` 2026-11-18 entry. Prior HBM2 arXiv thermal-conductivity source remains withdrawn/provisional and is not a validation target.
+
+## 2026-11-18 상용 HBM3/HBM4 모델 보고서 완료
+- New report: `20_Projects/P10_CoolingSimulation/05_Reports/상용_HBM3_HBM4_열모델_기준선_보고서.md`.
+- Captures user's decision to prioritize contemporary commercial HBM3 and HBM4 as separate generation models; IEDM stays a separate reproduction context. HBM3/HBM4 standard envelope dimensions are marked provisional until checked against the user's licensed standard revisions and notes.
+- Report separates JEDEC-defined package constraints from unpublished die/bond/TSV/BEOL thermal properties and lays out standard extraction → process selection → property register → RVE/detailed-to-effective model → independent coupon/TTV validation.
+- No Icepak runs or physical property validation were performed. Next: extract exact pages/tables from user's JEDEC copies; then decide comparable stack counts and common GPU/cooling/power conditions.
+
+## 2026-11-18 Word본 생성
+- Created `20_Projects/P10_CoolingSimulation/05_Reports/상용_HBM3_HBM4_열모델_기준선_보고서.docx` from the Markdown report, including one comparison table and five external hyperlinks.
+- DOCX package/XML integrity and extracted text verified. Visual rendering was unavailable: LibreOffice is absent; its wrapper failed on Windows socket/temp profile permissions, and Word COM was unavailable. Mention this limit if relevant.
+
+## 2026-11-18 HBM3/HBM4 geometry/process source audit
+- Detailed evidence notes: `C:\Research\research_notes\HBM3 HBM4 참고문헌 보강\geometry_process.md`.
+- Critical status: 30/37/55 µm claims have different provenance/configurations. 30 µm is SK Hynix's HBM3 12-layer conference claim; 37 µm MI300X-specific is not verified; patent KR20240087977A gives illustrative 55/38/27 µm by 8H/12H/16H, including thicker spacer-die embodiments. Do not treat as one product or standard spec.
+- HBM3/JESD238A Table 96 supports 720µm nominal for 4/8/12-high (695–745 tolerance), 16-high TBD in that revision; current JESD238B.01 table still needs checking in user's licensed copy. HBM4/JESD270-4 Table 111 extracted via public secondary reproduction indicates 775µm nominal (750–800) for 4/8/12/16-high; verify against official standard copy before freeze.
+- Separate vendor routes: Samsung HBM3E 12H TC-NCF and announced 7µm chip gap; SK Hynix HBM4 Advanced MR-MUF. Samsung ISSCC 2026 paper/press kit offers 12-DRAM stack, 6th-gen 10nm core and 4nm logic base, but no cross-section dimensions. SK official HBM4 page confirms Advanced MR-MUF and up to 16Hi, no internal dimensional data.
+- HBM4 16Hi absolute die/gap numbers from FMS roadmap and Hot Chips coverage conflict and lack accessible original vendor slide; hold out of baseline.
+- Next action: use original/current JEDEC copies plus an exact target vendor product and obtain primary slides or a teardown/cross-section. Don't infer proprietary layer geometry from nominal total stack height.
+
+## 2026-11-18 HBM3/HBM4 thermal properties reference expansion
+- Research note: `research_notes/HBM3 HBM4 참고문헌 보강/thermal_properties.md` adds primary-source review for measured/effective thermal k, joint areal resistance, commercial bonding processes, detailed RVE/coupon modeling, validation strength, and claims in the user's Icepak input report that should be downgraded/replaced.
+- Most useful primary process evidence: SK hynix IEDM 2023 HBM2E 8-Hi TC-NCF/MR-MUF comparison and ECTC 2023 8-Hi proxy package. ECTC test reports mean DRAM Tj 14°C lower with MR-MUF at same IDD4 condition, 2.0Gbps, 1.26V; ECTC vehicle height/gap 720/15µm. IEDM handout lists gap-fill k 0.3 vs 0.7–2.0 W/mK and relative R 1 vs 0.5–0.64, but these are vendor/process-specific disclosures, not universal or independently measured material inputs.
+- Useful measurement precedents: IBM microbump+underfill joint R'' at three pitches; Oprins W2W hybrid bonding interface thermometry+FEM; Amkor TIM TTV assembled resistance vs BLT/void/contact; IEDM 2025 BEOL layer-resolved TDTR/SSTR. None is a full vendor HBM3/4 thermal property dataset.
+- Samsung ISSCC 2026 HBM4 paper is architecture/process context (12 DRAM, 1c core, 4nm logic base), not thermal-property disclosure. SK hynix official HBM4 says Advanced MR-MUF but lacks numeric internal properties. 2026 ECTC Samsung HCB/TCB test-vehicle paper abstract reports experimental server-level validation; full text needed for numeric/error details.
+- Preserve critical distinction: detailed RVE vs homogenized model agreement verifies numerical abstraction only; validation against measured coupon/TTV/package data is separate. Do not use withdrawn Chalise & Cahill HBM2 values (140/2/100/7 W/mK, withdrawn after tomography scale-bar error) as calibration truth.
+- Next: obtain iTherm 2022 full text and ECTC 2026 full paper; choose exact HBM3 and HBM4 vendor/process branches; complete a provenance-tagged input matrix with explicit direction, reference planes, temperature, and test conditions.
+
+## 2026-11-18 HBM Icepak 입력자료 출처 보강
+- User-provided Downloads report v2 was audited; untouched source remains in Downloads. Added `20_Projects/P10_CoolingSimulation/05_Reports/HBM_GPU_Icepak_입력자료_보고서_출처보강_v3.md` with claim-specific references [35]–[45], source scope/limitations, provenance fields, and unresolved HBM3/HBM4 inputs.
+- Key sources added: SK hynix IEDM 2023 (HBM3/3E package/bump and vendor TC-NCF vs MR-MUF comparison), Samsung HBM3E 12H official release, SK hynix HBM3E 12H volume-production release, Samsung ISSCC 2026 HBM4 press kit, SK hynix HBM4 product page, iTherm 2022 measured HBM thermal model (abstract only), IEDM 2025 BEOL thermal metrology (abstract only), Micron HBM3E brief, measured HBM2/HBM3E system power preprint, chiplet TIM study, NVIDIA/AMD GPU datasheets.
+- Do not overstate: manufacturer conference/press numbers are primary vendor claims, not independent validation; HBM4 ISSCC summary has architecture but no layerwise k; SK's 40% is relative thinning and Samsung's 7µm is a specific reported chip gap, not universal cured NCF BLT; H200 248W is whole HBM subsystem under a specific workload, not per stack. The HBM2 arXiv reference 2303.06785 is withdrawn; its geometry and derived k values are provisional, excluded from calibration truth.
+- Remaining critical gaps: exact commercial HBM3/HBM4 die/base die thickness and TSV/bond geometry, layer-directional thermal properties, stack/die power maps, and iTherm 2022 full-text accuracy metric. No simulation or physical validation was performed in this source-audit task.
+- Next: reconcile this supplement with `05_Reports/상용_HBM3_HBM4_열모델_기준선_보고서.md`; extract dimensions/notes from the user's official JEDEC copies; choose exact vendor + generation + stack count and retain distinct HBM3/HBM4 process variants. Keep estimates labeled as assumptions/sweeps until independently verified.
+
+## 2026-11-18 supplementary interface/TIM evidence
+- Reviewed `research_notes/HBM3 HBM4 참고문헌 보강/thermal_properties.md` and appended a compact supplementary section to `20_Projects/P10_CoolingSimulation/05_Reports/HBM_GPU_Icepak_입력자료_보고서_출처보강_v3.md` (references [46]–[49]).
+- Added SK hynix-authored ECTC 2023 measured comparative 8-Hi proxy result (MR-MUF average DRAM Tj 14°C below TC-NCF at stated IDD4/2.0Gbps/VDD condition; not a bulk-k measurement), IBM 2012 microbump+underfill test-vehicle joint R'', Amkor TIM TTV bulk/contact-resistance method, and Samsung/SK generation-improvement claims explicitly limited to vendor reports.
+- These supplement process/method evidence but do not close commercial HBM3/HBM4 layer-wise thermal properties. Keep measured test-vehicle R'', vendor comparison, material k and model input as separate evidence classes.
+
+## 2026-11-18 attached source URL v3 Word comparison
+- Created `20_Projects/P10_CoolingSimulation/05_Reports/HBM_GPU_열해석_자료대조_정확성검토_2026-11-18.docx` by comparing the user's Downloads DOCX against project source supplement and primary/public sources. Original Downloads file unchanged.
+- Per user's direct instruction, the new report contains no content/references from earlier generations than HBM3. It includes evidence-class distinctions, claim-by-claim corrections, bounded use of HBM3/HBM4 product/standard inputs, and a separate model input schema.
+- Checked ECTC 2023 original: HBM3 8-Hi proxy; 14°C average DRAM Tj delta at 2.0Gbps IDD4, VDD 1.26V. Do not call it a MUF bulk-k measurement. IEDM 2025 BEOL effective-k result is not specific to HBM. iTherm 2022 97% accuracy metric remains undefined in abstract.
+- Structural validation: 5 tables, 19 hyperlinks, no HBM2 text in the DOCX. Visual inspection was not completed because packaged renderer lacks soffice and the existing Word windows were minimized/unavailable via CUA; tell user this limitation.
+- Next: visually review in active Word window or supported renderer if available; verify package dimensions and notes against user's official licensed JEDEC copies before input freeze.
+
+## 2026-11-18 lid selection regime literature scan
+- User's research aim is a conditional design guide for when a heat-spreader lid is useful/dispensable, across cooling HTC and die power, resolving heat spreading/effective area versus added lid/TIM resistance.
+- Literature scan found a closest direct precedent: Wei et al. ITHERM 2019, 2.5D Si-interposer test vehicle, lidded vs lidless direct jet cooling plus 625-case/flow DOE for lid thickness and lid/TIM properties; lidded showed 2.5–3× logic resistance under their particular test, mainly attributed to TIM. Follow-up ATE 2020 quantified normalized R across 300–1000 ml/min and showed lidded remains worse in that direct-jet setup, with TIM/lid's relative contribution increasing as flow cooling strengthens.
+- Other relevant precedents: Wakil 2006 (package size, airflow, interface/lid thickness; abstract says outcome depends on heat sink/interface design), Huang & Gektin ASME 2018 (analytical lidded/lidless sensitivity/guidance, abstract only), Hong et al. ECTC 2018 (2.5D geometry design guideline and lid thickness/area study), Lin et al. EPTC 2024 (2.5D GPU/HBM liquid cooling; HTC dummy die + finned Cu lid claims allowable power 1200→1700W, not simple lid-vs-lidless boundary). See dated section “2026-11-18 lid 필요성·사용조건 문헌조사” in project Research_Log for source details and evidence limits.
+- Provisional novelty assessment: did not locate a public study integrating same-coldplate lid/lidless comparisons with HTC × die-power regime map for modern GPU/HBM. This is a search-scoped gap, not proof of absence.
+- Key analysis caution: the crossing of separately plotted `R_lid+TIM` and `R_conv` is not inherently the optimum or lid/no-lid boundary in nonuniform 3D heat flow. Use matched-system `R_j-to-coolant`, GPU peak and cooling-surface flux/temperature uniformity metrics, and clearly defined reference planes. Do not call 4 mm “uniform” without a specified metric and face.
+- No simulation or new artifact created in this literature task. Further full-text access needed for Huang/Wakil and Amkor Galloway/Kanuparthi details; DOE source table for Wei 2019 has a likely extraction/print unit anomaly (TIM thickness max shown as 400 mm), so do not quote that maximum until visual full-text verification.
+
+## 2026-11-19 시뮬레이션 모델 config 업데이트 (DLC + 12-high Stage-4) — 빌드 검증 완료, solve 대기
+이 세션의 핵심 산출물. 사용자가 조사자료(Downloads md + SK 로드맵 Stage 4) 기반으로 B200 모델 구조·물성을 바꾸고 DLC 냉각 config로 전환했다.
+
+- **대상 파일:** `20_Projects/P10_CoolingSimulation/01_Simulation/Icepak/B200_Model/b200_2die_8hbm.py` (C:\Research 로컬에서 수정).
+- **변경 상수(전부 적용·검증됨):**
+  - `N_DRAM` 8→**12** (12-high, SK Stage 4)
+  - `T_DRAM_SI` 0.060→**0.035** (35µm core die)
+  - `T_DRAM_UBUMP`(die-die C2C BLT) 0.015→**0.013** (13µm)
+  - `T_DRAM_TOP` 0.060→**0.103** (상단 die를 키워 스택 **775µm** 클로저: 672+top=775)
+  - `T_CARRIER` 0.875235→**0.931235** (GPU 총 **975µm** = HBM 775 + 200; 고정층 43.765µm)
+  - `T_TIM2` 0.100→**0.000** (TIM2 **제거**)
+  - `LID_W, LID_H` 60.3,64.95→**LAM_W, LAM_H (75×75, laminate 전체 크기)**
+  - `T_AMB` 20→**45°C** (DLC 온수 냉매/HTC 기준온도)
+  - `P_DRAM` 1.5→**2.0** (die당 고정=방향 a → **30W/stack** = base 6 + 2×12)
+  - `K["Mold"]` (3.0)→**(1.0)** (NCF/MUF cured k ~0.7–1.3); **`K["MUF"]=(1.1,1.1)` 추가** (SK Stage-4 C2C). `COLORS`와 `material_table()` 키리스트에도 "MUF" 추가.
+  - DRAM die-die 층 재료: `"uBump"`→**`"MUF"`** (build 루프 ~line 339).
+  - `build()`: `T_TIM2>0`일 때만 TIM_ColdPlate 생성, 아니면 z_top=lid top.
+  - 냉각 wall: `T_TIM2>0`이면 TIM_ColdPlate, 아니면 **HeatSpreader(lid) top에 Cool_Plate HTC 직접**. `H_TOP=15000`(DLC) 유지.
+- **검증(dry-run, `hbm_gpu_2p5d_geometry.csv`):** HBM 스택 **775.0µm**, GPU **975.0µm**, GPU−HBM **200.0µm**, TIM_ColdPlate **0개**, die-die 재료 **im_MUF**, 겹침/에러 **0건**. 총전력 **1068W** (GPU 414×2=828 + HBM 30×8=240).
+- **전력 기준 메모:** die당 고정(방향 a). IEDM 논문은 HBM 40W/stack이지만 우리 값은 가정. 다른 기준(stack당 고정) 원하면 재설정 가능.
+
+### solve 차단요인 (미해결 — 다음 AI가 먼저 처리)
+1. **동기화:** 수정은 `C:\Research`(이 머신)에만 있음. 실행 .ps1들은 `E:\0_DSIL_Member\Hyeongjun\Research\...\B200_Model`를 읽는데 **이 머신엔 그 폴더가 없음**(E: 드라이브는 있으나 0_DSIL_Member 없음) → `E:\0_DSIL_Member\...`는 **별도 원격 랩 PC**. 수정본을 원격에 동기화해야 함(git pull 추정, 사용자 확인 대기).
+2. **기존 런처 비호환:** sweep `.ps1`(RUN_SWEEP/HTOP_SWEEP/LIDLESS/LID_EXTEND)은 `H_TOP`·`T_LID` 정규식 **패치** + `LID_W, LID_H = 60.3, 64.95` **검증** → lid를 LAM_W,LAM_H로 바꿔서 **"lid changed" throw로 멈춤**. `RUN_B200.bat`은 **build만**(solve/post 없음).
+3. **→ 이 단일 config용 런처 미작성.** 필요: 기존 sweep ps1 구조(`Wait-Driver` build→`driver_2_solve`→`driver_3_post`+`post_hotcolumn`)에서 **패치/검증만 제거**한 단일 run 런처. 산출 `Export/object_temperatures.csv` + `hotcolumn_profile.csv`. (주의: 한글 주석 파일 UTF-8 I/O 필수; `ansysedt -ng`는 대화형 세션 필요·비동기 반환.)
+
+### 병렬 작업 (파킹됨)
+- 구조 검증 다이어그램: `C:\Users\user\Desktop\HBM_GPU_2p5D_structure.vsdx`(**4페이지**: ①패키지 측면 단면 ②HBM3/3E/4 내부 ③물성 마스터 표 ④8-Hi vs 12-Hi 비교) + 동명 `.drawio`(3페이지, 미갱신). 생성기 `06_Verification/make_structure_{diagram,vsdx}.py`, Visio COM 빌더 `06_Verification/build_vsdx_via_visio.ps1`, 셰이프 JSON `structure_shapes.json`.
+- **2026-11-19 한글화 완료:** `make_structure_vsdx.py`의 모든 설명문·라벨을 한글로 번역(기술약어 HBM/GPU/TIM/BEOL/Si/Cu/k/um, 수치, 등급코드 [std]/[prod]/[meas]/[paper]/[infer]는 유지; "WARN"→"주의"로 바꾸며 색코딩 센티넬 조건도 "주의"로 수정). 페이지명도 한글. COM 빌더에 `Char.Font="맑은 고딕"` 추가. 페이지2 노트 박스 높이식 `//64`→`//34`(한글 줄바꿈). 영문 원하면 git에서 이전 버전 참조.
+- **2026-11-19 가독성/정합성 개정(사용자 코멘트):** ①**1.5배 확대** — `make_structure_vsdx.py` 상단 `MULT=1.5`(box font×MULT), `SCALE=0.01*MULT`, 페이지 28x16.5in. ②**레이어 구분 강화** — COM 빌더 LineWeight 0.5pt→1pt. ③**die 값 12단 config 반영** — 기존 IEDM 재현값(코어41/하이브리드본드2/top169)을 **우리 12단 DLC 실측 config로 교체 + IEDM 원값 괄호 병기**: 코어 35µm, C2C MUF 13µm(k 1.1), top 103µm, 베이스 50µm, 12단 775µm, TIM2 제거, 라미 리드(모델 `b200_2die_8hbm.py` 값과 일치). 페이지2에 12단 모델 배너 추가. ④**참고문헌 URL 삽입** — `REFS`(R1~R12, 전체 URL)+`ref_box()` 헬퍼, 표의 `[paper]`를 `[R#]` 태그로 교체, 각 페이지 하단에 전체 URL 목록. R1=Chen IEDM2025, R2=Huang IEDM2025, R3=JESD238B.01, R4=JESD270-4, R5/R6=SK 12단, R7=SK ECTC2023, R8=IBM Colgan, R9=Synopsys/Huwin, R10=HIR2023, R11=Oprins, R12=Amkor. HBM 교차단면 라벨은 짧게(상세는 우측 표). 3페이지 PNG 검증 완료.
+- **2026-11-19 모델 대조·오류수정(사용자: "시뮬 조건 그대로냐?"):** schematic을 `b200_2die_8hbm.py`와 층별 대조. '12단 교체' 때 낸 오류 3건 수정: ①**리드 재질** — 모델 `b200_2die_8hbm.py:380` HeatSpreader는 재질 `"Lid"`=**Cu k400**(75x75로 확대, 두께 sweep). 내가 "라미네이트 k13"으로 잘못 적었음(주석 line80 "laminate 75x75"는 **풋프린트** 뜻). → Cu k400으로 정정. ②**GPU Si 캐리어** — 모델 `T_CARRIER=0.931235`(931µm; 12단 975 top 정합), schematic 731 → 931로 정정. ③**TIM1 k** — 모델 `K["TIM"]=8`, 표에 IEDM 9.71로 적혀 있던 것 → 8(IEDM 9.71 병기)로 정정. ④HBM 측면 갭 라벨 "MUF"→"몰드/언더필 k1.0"(모델: 측면=Mold k1.0, die-die C2C=MUF k1.1). 나머지(코어35/C2C13/top103/베이스50/12단775/TIM2제거/uBump40 k0.59·19.28/BSPDN·FEOL·인터포저·Cu필러·라미/H_TOP·45C/414W·30W)는 모델과 일치 재확인. **교훈: '시뮬 조건 그대로'를 주장하기 전 모델 상수와 1:1 대조할 것.**
+- **2026-11-19 블록 색=실제 물성 색(사용자 요청):** 단면도/스택의 블록 색을 모델 `b200_2die_8hbm.py`의 `COLORS` RGB(재질별)와 동일하게 매핑. 핵심: Si(k140)=DRAM/베이스/GPU캐리어/인터포저 공통 → 같은 파랑(#78AADC, Icepak과 동일). 리드 Cu=#AADCAA, TIM1=#FAD7A0, TIM2=#F5C382, uBump=#5AA08C, BSPDN본드=#8CBE78, BEOL_MXY=#E6788C, FEOL=#FA6E6E, BSPDN=#FAAAAA, Int_BEOL=#C8C8E6, CuPillar=#469682, Laminate=#BED28C, Mold=#D7D7C8, MUF(die-die C2C)=#FFCD96. 콜드플레이트=대류경계(재질 아님)→회색. 페이지1 좌측 범례를 "근거등급"에서 "재질 색"으로 교체(16재질+k). die-die 갭선=MUF색, 측면 갭=Mold색으로 분리. **정보 표/노트(물성표·세대스펙·generation notes)는 '블록'이 아니므로 근거등급 색 유지**(페이지2 "색=등급" 범례로 설명). `make_structure_vsdx.py` 상단 `M{}` 딕셔너리가 매핑 보유.
+- **2026-11-19 페이지4 추가(8-Hi vs 12-Hi, 사용자 요청):** `make_structure_vsdx.py`에 `draw_hbm_stack()` 헬퍼로 두 스택을 재질 색으로 나란히 + 차이 표. 사용자 결정=**"동일 공정, 다이수만 8개"**(코어35/C2C MUF13/베이스50 동일, N_DRAM만 8). 8-Hi는 현 sim config 아님: 12-Hi 모델에서 코어 4개(각 51µm=Si35+BEOL3+C2C13) 제거로 유도한 **[추론]** 스택 ~571µm·GPU 캐리어 ~727µm·HBM 전력 22W(6+8×2). 12-Hi=775µm·931µm·30W(모델 확정). 실제 8-Hi 돌리려면 `N_DRAM=8` + `T_CARRIER` 재정합 필요. 도면에 가정/추론 명시. 현재 vsdx 4페이지.
+- **색상 버그 해결됨(2026-11-19).** 근본 원인: `build_vsdx_via_visio.ps1`의 좌표 변수 `$B`(사각형 bottom)가 **PowerShell 변수명 대소문자 미구분** 때문에 박스 객체 `$b`를 덮어씀 → 이후 `$b.fill/.stroke/.text/.font`가 전부 null → 흰 채움·흰 선·글자 없음(= 흰색 증상). 좀비 프로세스는 원인 아님(격리테스트가 멀쩡했던 건 거기엔 `$b`/`$B` 충돌이 없어서였음). **수정:** 좌표 변수를 `$cx1,$cy1,$cx2,$cy2`로 개명. 3페이지 모두 색/글자/테두리 정상 렌더 확인(Visio COM Export PNG 검증). 산출물 `Desktop\HBM_GPU_2p5D_structure.vsdx`(51KB) + page1 프리뷰 PNG. Visio COM Quit 멈춤은 `$v.AlertResponse=7`로 해결(유지). **교훈: PowerShell 루프에서 단일문자 좌표 변수($B)와 객체 변수($b) 대소문자 충돌 주의.**
+- 소스 조사자료(사용자 제공): `C:\Users\user\Downloads\HBM_GPU_Icepak_구조_발열_열물성_공개자료_조사_2026-11-18.md`. 웹 보강(2026-11-18): HBM4 775µm(12·16-Hi, 마이크로범프 유지), TC-NCF(저열저항·warpage민감) vs MR-MUF(열저항↑·warpage강함), 2048-bit/32Gb 16H=64GB.
+
+### 상위 연구목표 (교수 코멘트 2026-11-18, 이 작업의 맥락)
+냉각강도 **H**와 **die power** 평면에서 **lid 필요/불필요 regime을 구분하고 regime별 가이드** 제시가 최종 산출물. 핵심 물리: **dA(스프레더 확산에 의한 대류 유효면적↑) vs R_lid+TIM(추가 전도저항)**. 주의: 열저항 텀은 uniform 가정이라 얇은 lid엔 부정확. uniformity ~4mm knee는 lid/TIM2 온도 spread로 확인됨(0.25→4mm 급개선, 이후 완만). 이번 DLC(H 큰 영역)+고power config는 "강냉에서도 power 오르면 lid 유효"를 보는 regime 포인트. HTC sweep(`RUN_HTOP_SWEEP`, 단 위 비호환 이슈 동일) 대기.
+
+### 다음 AI용 프롬프트 (2026-11-19)
+1. 사용자에게 **원격 동기화 방식**(git pull? 수동?) 확인 → 수정된 b200 모델을 원격 랩 PC(E:\0_DSIL_Member\...)에 반영.
+2. **단일 run 런처** 제작: sweep ps1에서 패치/lid검증 제거, build→solve→post. (lid 검증 라인 `if ($t -notmatch 'LID_W, LID_H = 60\.3, 64\.95')` 삭제, H_TOP/T_LID 패치 블록 삭제.)
+3. 사용자가 RDP로 solve 트리거 → `Export/object_temperatures.csv`·`post_done.txt`로 성공 판정, gpu_max=group∈{gpu,src_gpu} Tmax 최대. 백그라운드 폴링으로 자동 회수 가능.
+4. `Research_Log.md`에 이 config와 결과 기록(아직 미반영).
+5. Visio 색상 버그 해결 완료(2026-11-19): `$B`/`$b` 대소문자 변수 충돌 → 좌표 변수 개명으로 수정, 3페이지 색 정상. vsdx `Desktop\HBM_GPU_2p5D_structure.vsdx` 재생성됨.

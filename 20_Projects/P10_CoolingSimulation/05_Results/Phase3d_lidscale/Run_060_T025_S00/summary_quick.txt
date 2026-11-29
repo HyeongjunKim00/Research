@@ -1,0 +1,1 @@
+﻿Run_060_T025_S00: GPU_peak=78.77  GPU_min=39.06  HBM_base=60.56  model_min=25.34  (lid=0.25mm foot=54.000x24.000)

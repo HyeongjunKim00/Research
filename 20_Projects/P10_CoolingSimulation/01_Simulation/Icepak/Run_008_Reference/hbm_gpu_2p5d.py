@@ -56,7 +56,7 @@ SYMMETRY      = "none"     # "none" = 논문처럼 전체 모듈 | "quarter" = 1
 GROUP_SOURCES = False      # False = 발열 물체마다 Block 하나
 COOL_TOP      = True       # lid 윗면 Wall
 LIDLESS       = False      # True = 힛스프레더 제거, HTC 를 TIM 상면에 직접 (Phase 2 lid vs lidless)
-COOL_BOTTOM   = True       # laminate 아랫면 Wall (논문: 200 W/m2K 공랭)
+COOL_BOTTOM   = False      # laminate 아랫면: False=단열(adiabatic). 형준님 지시 2026-11-11 (논문 원본은 200 W/m2K 공랭)
 AUTO_MESH     = True
 ALLOW_OVERWRITE = False    # 디자인에 이미 solid 가 있으면 멈춘다
 CLEAN_FIRST   = True
@@ -82,7 +82,8 @@ TIM_W, TIM_H = INT_W, INT_H
 
 #  두께 (mm)
 T_LID        = 3.000     # [T]
-T_TIM        = 0.200     # [T]
+T_TIM        = 0.200     # [T]  TIM1 die<->lid
+T_TIM2       = 0.040     # [T]  TIM2 BLT 40um 고성능 그리스 (대형패키지 현실적 균일두께; 2026-11-11)
 T_DRAM_UBUMP = 0.015     # 요청: hybrid bonding 2 um 대신 microbump 15 um
 T_DRAM_SI    = 0.028     # 요청: 41 - 13
 T_DRAM_TOP   = 0.156     # 요청과 같은 규칙: 169 - 13  (단 높이 유지)
@@ -104,6 +105,7 @@ T_LAM        = 0.300     # [T]
 K = {
     "Lid":        (400.0,  400.0),
     "TIM":        (9.71,   9.71),
+    "TIM2":       (5.2,    5.2),      # [T] lid<->콜드플레이트 고성능 써멀그리스 (TC-5888급, 2026-11-11)
     "Si":         (140.0,  140.0),    # DRAM Si, base Si, GPU carrier, interposer
     "DRAM_BEOL":  (0.85,   0.85),
     "Base_BEOL":  (1.5,    1.5),
@@ -199,7 +201,7 @@ def mm(v):
 
 
 COLORS = {
-    "Lid": (170, 220, 170), "TIM": (250, 215, 160), "Si": (120, 170, 220),
+    "Lid": (170, 220, 170), "TIM": (250, 215, 160), "TIM2": (245, 195, 130), "Si": (120, 170, 220),
     "DRAM_BEOL": (200, 190, 220), "Base_BEOL": (190, 180, 210),
     "uBump": (90, 160, 140), "BSPDN_Bond": (140, 190, 120), "BEOL_MXY": (230, 120, 140),
     "FEOL": (250, 110, 110), "BSPDN": (250, 170, 170), "Int_BEOL": (200, 200, 230),
@@ -210,7 +212,7 @@ COLORS = {
 def material_table():
     """(name, k_inplane, k_cross, rgb)"""
     out = []
-    for k in ("Lid", "TIM", "Si", "DRAM_BEOL", "Base_BEOL", "uBump",
+    for k in ("Lid", "TIM", "TIM2", "Si", "DRAM_BEOL", "Base_BEOL", "uBump",
               "BSPDN_Bond", "BEOL_MXY", "FEOL", "BSPDN", "Int_BEOL",
               "CuPillar", "Laminate", "Mold"):
         out.append((PREFIX + k, K[k][0], K[k][1], COLORS[k]))
@@ -361,7 +363,10 @@ def build():
         z_top = z_lid                      # 힛스프레더 없음: TIM 상면이 냉각면
     else:
         B("Lid", cx - LID_W / 2.0, cy - LID_H / 2.0, z_lid, LID_W, LID_H, T_LID, "Lid", grp="hs")
-        z_top = r9(z_lid + T_LID)
+        z_lidtop = r9(z_lid + T_LID)
+        # TIM2 (lid <-> 콜드플레이트), lid 윗면 전체를 덮음. HTC 는 TIM2 상면에 걸린다.
+        B("TIM2", cx - LID_W / 2.0, cy - LID_H / 2.0, z_lidtop, LID_W, LID_H, T_TIM2, "TIM2", grp="hs")
+        z_top = r9(z_lidtop + T_TIM2)
     L.update(z_die_top=z_die_top, z_lid=z_lid, z_top=z_top, cx=cx, cy=cy)
 
     # ---- 발열 블록: 층을 평면에서 쪼갠다 -------------------------------------
@@ -1099,7 +1104,7 @@ def run_aedt():
             log("wall '%s' on %s %s face: h = %g W/m2K at %g degC" % (name, obj, label, h, T_AMB))
 
     if COOL_TOP:
-        wall("Cool_Lid", "TIM" if LIDLESS else "Lid", L["z_top"], H_TOP, "TOP")
+        wall("Cool_Lid", "TIM" if LIDLESS else "TIM2", L["z_top"], H_TOP, "TOP")
     if COOL_BOTTOM:
         wall("Cool_Bottom", "Laminate", 0.0, H_BOTTOM, "BOTTOM")
 

@@ -1,0 +1,8 @@
+# Layer Tmax (C) on the hot column vs lid thickness, Phase 3d p=0 (lid 54x24).
+# Source: object_temperatures.csv (AEDT post). ambient=20C.
+thickness_mm,run,GPU_junction_peak,GPU_carrier,TIM1_top,Lid_bottom,TIM2_conv,dT_GPUdie,dT_carrier,dT_TIM1,dT_lid_vertical,dT_TIM2_convection
+0.25,Run_060_T025_S00,78.773,77.642,71.881,52.721,52.187,1.131,5.762,19.159,0.535,32.187
+0.5,Run_066_T05_S00,78.043,76.907,71.082,51.521,50.468,1.136,5.825,19.561,1.053,30.468
+1.0,Run_072_T10_S00,77.383,76.243,70.361,50.454,48.410,1.140,5.882,19.907,2.045,28.410
+2.0,Run_078_T20_S00,77.185,76.041,70.120,49.931,46.059,1.144,5.921,20.189,3.872,26.059
+4.0,Run_084_T40_S00,78.183,77.037,71.096,50.708,43.573,1.145,5.941,20.388,7.135,23.573

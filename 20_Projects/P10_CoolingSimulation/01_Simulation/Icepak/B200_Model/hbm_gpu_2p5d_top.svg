@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" font-family="sans-serif">
+<rect width="1240" height="760" fill="white"/>
+<text x="96" y="30" font-size="17" font-weight="bold">plan at z = 0.905 mm (mid DRAM stack) + all 40 heat blocks in red</text>
+<line x1="96.00" y1="96" x2="96.00" y2="664" stroke="#e8e8e8"/>
+<text x="96.00" y="680" font-size="11" fill="#555" text-anchor="middle">0</text>
+<line x1="207.73" y1="96" x2="207.73" y2="664" stroke="#e8e8e8"/>
+<text x="207.73" y="680" font-size="11" fill="#555" text-anchor="middle">10</text>
+<line x1="319.47" y1="96" x2="319.47" y2="664" stroke="#e8e8e8"/>
+<text x="319.47" y="680" font-size="11" fill="#555" text-anchor="middle">20</text>
+<line x1="431.20" y1="96" x2="431.20" y2="664" stroke="#e8e8e8"/>
+<text x="431.20" y="680" font-size="11" fill="#555" text-anchor="middle">30</text>
+<line x1="542.93" y1="96" x2="542.93" y2="664" stroke="#e8e8e8"/>
+<text x="542.93" y="680" font-size="11" fill="#555" text-anchor="middle">40</text>
+<line x1="654.67" y1="96" x2="654.67" y2="664" stroke="#e8e8e8"/>
+<text x="654.67" y="680" font-size="11" fill="#555" text-anchor="middle">50</text>
+<line x1="766.40" y1="96" x2="766.40" y2="664" stroke="#e8e8e8"/>
+<text x="766.40" y="680" font-size="11" fill="#555" text-anchor="middle">60</text>
+<line x1="878.13" y1="96" x2="878.13" y2="664" stroke="#e8e8e8"/>
+<text x="878.13" y="680" font-size="11" fill="#555" text-anchor="middle">70</text>
+<line x1="96" y1="663.40" x2="934" y2="663.40" stroke="#e8e8e8"/>
+<text x="88" y="667.40" font-size="11" fill="#555" text-anchor="end">0</text>
+<line x1="96" y1="587.67" x2="934" y2="587.67" stroke="#e8e8e8"/>
+<text x="88" y="591.67" font-size="11" fill="#555" text-anchor="end">10</text>
+<line x1="96" y1="511.93" x2="934" y2="511.93" stroke="#e8e8e8"/>
+<text x="88" y="515.93" font-size="11" fill="#555" text-anchor="end">20</text>
+<line x1="96" y1="436.20" x2="934" y2="436.20" stroke="#e8e8e8"/>
+<text x="88" y="440.20" font-size="11" fill="#555" text-anchor="end">30</text>
+<line x1="96" y1="360.47" x2="934" y2="360.47" stroke="#e8e8e8"/>
+<text x="88" y="364.47" font-size="11" fill="#555" text-anchor="end">40</text>
+<line x1="96" y1="284.73" x2="934" y2="284.73" stroke="#e8e8e8"/>
+<text x="88" y="288.73" font-size="11" fill="#555" text-anchor="end">50</text>
+<line x1="96" y1="209.00" x2="934" y2="209.00" stroke="#e8e8e8"/>
+<text x="88" y="213.00" font-size="11" fill="#555" text-anchor="end">60</text>
+<line x1="96" y1="133.27" x2="934" y2="133.27" stroke="#e8e8e8"/>
+<text x="88" y="137.27" font-size="11" fill="#555" text-anchor="end">70</text>
+<rect x="233.99" y="258.83" width="279.33" height="242.35" fill="rgb(120,170,220)" stroke="#333" stroke-width="0.3"/>
+<rect x="516.68" y="258.83" width="279.33" height="242.35" fill="rgb(120,170,220)" stroke="#333" stroke-width="0.3"/>
+<rect x="251.03" y="171.92" width="122.63" height="83.12" fill="rgb(120,170,220)" stroke="#333" stroke-width="0.3"/>
+<rect x="373.66" y="171.92" width="122.63" height="83.12" fill="rgb(120,170,220)" stroke="#333" stroke-width="0.3"/>
+<rect x="251.03" y="504.96" width="122.63" height="83.12" fill="rgb(120,170,220)" stroke="#333" stroke-width="0.3"/>
+<rect x="373.66" y="504.96" width="122.63" height="83.12" fill="rgb(120,170,220)" stroke="#333" stroke-width="0.3"/>
+<rect x="533.72" y="171.92" width="122.63" height="83.12" fill="rgb(120,170,220)" stroke="#333" stroke-width="0.3"/>
+<rect x="656.34" y="171.92" width="122.63" height="83.12" fill="rgb(120,170,220)" stroke="#333" stroke-width="0.3"/>
+<rect x="533.72" y="504.96" width="122.63" height="83.12" fill="rgb(120,170,220)" stroke="#333" stroke-width="0.3"/>
+<rect x="656.34" y="504.96" width="122.63" height="83.12" fill="rgb(120,170,220)" stroke="#333" stroke-width="0.3"/>
+<rect x="218.91" y="164.16" width="15.08" height="431.68" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="233.99" y="501.17" width="17.04" height="94.67" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="233.99" y="164.16" width="17.04" height="94.67" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="251.03" y="588.08" width="245.25" height="7.76" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="251.03" y="501.17" width="245.25" height="3.79" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="251.03" y="255.04" width="245.25" height="3.79" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="251.03" y="164.16" width="245.25" height="7.76" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="496.28" y="501.17" width="17.04" height="94.67" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="496.28" y="164.16" width="17.04" height="94.67" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="513.32" y="164.16" width="3.35" height="431.68" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="516.68" y="501.17" width="17.04" height="94.67" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="516.68" y="164.16" width="17.04" height="94.67" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="533.72" y="588.08" width="245.25" height="7.76" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="533.72" y="501.17" width="245.25" height="3.79" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="533.72" y="255.04" width="245.25" height="3.79" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="533.72" y="164.16" width="245.25" height="7.76" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="778.97" y="501.17" width="17.04" height="94.67" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="778.97" y="164.16" width="17.04" height="94.67" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="796.01" y="164.16" width="15.08" height="431.68" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<rect x="216.11" y="162.27" width="597.77" height="435.47" fill="none" stroke="#d0d" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="219.11" y="158.27" font-size="11" fill="#d0d">MeshBox_Die</text>
+<rect x="267.51" y="405.37" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="284.27" y="437.53" font-size="9" fill="#600" text-anchor="middle">GPU1_hotspot_R1_1 16.8W</text>
+<rect x="312.20" y="405.37" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="328.96" y="437.53" font-size="9" fill="#600" text-anchor="middle">GPU1_hotspot_R1_2 16.8W</text>
+<rect x="351.31" y="405.37" width="44.69" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="373.66" y="437.53" font-size="9" fill="#600" text-anchor="middle">GPU1_hotspot_R1_3 28W</text>
+<rect x="401.59" y="405.37" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="418.35" y="437.53" font-size="9" fill="#600" text-anchor="middle">GPU1_hotspot_R1_4 16.8W</text>
+<rect x="446.28" y="405.37" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="463.04" y="437.53" font-size="9" fill="#600" text-anchor="middle">GPU1_hotspot_R1_5 16.8W</text>
+<rect x="267.51" y="296.31" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="284.27" y="328.47" font-size="9" fill="#600" text-anchor="middle">GPU1_hotspot_R2_1 16.8W</text>
+<rect x="312.20" y="296.31" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="328.96" y="328.47" font-size="9" fill="#600" text-anchor="middle">GPU1_hotspot_R2_2 16.8W</text>
+<rect x="351.31" y="296.31" width="44.69" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="373.66" y="328.47" font-size="9" fill="#600" text-anchor="middle">GPU1_hotspot_R2_3 28W</text>
+<rect x="401.59" y="296.31" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="418.35" y="328.47" font-size="9" fill="#600" text-anchor="middle">GPU1_hotspot_R2_4 16.8W</text>
+<rect x="446.28" y="296.31" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="463.04" y="328.47" font-size="9" fill="#600" text-anchor="middle">GPU1_hotspot_R2_5 16.8W</text>
+<rect x="236.23" y="315.63" width="16.76" height="128.75" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<rect x="494.33" y="315.63" width="16.76" height="128.75" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<rect x="550.20" y="405.37" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="566.96" y="437.53" font-size="9" fill="#600" text-anchor="middle">GPU2_hotspot_R1_1 16.8W</text>
+<rect x="594.89" y="405.37" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="611.65" y="437.53" font-size="9" fill="#600" text-anchor="middle">GPU2_hotspot_R1_2 16.8W</text>
+<rect x="634.00" y="405.37" width="44.69" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="656.34" y="437.53" font-size="9" fill="#600" text-anchor="middle">GPU2_hotspot_R1_3 28W</text>
+<rect x="684.28" y="405.37" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="701.04" y="437.53" font-size="9" fill="#600" text-anchor="middle">GPU2_hotspot_R1_4 16.8W</text>
+<rect x="728.97" y="405.37" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="745.73" y="437.53" font-size="9" fill="#600" text-anchor="middle">GPU2_hotspot_R1_5 16.8W</text>
+<rect x="550.20" y="296.31" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="566.96" y="328.47" font-size="9" fill="#600" text-anchor="middle">GPU2_hotspot_R2_1 16.8W</text>
+<rect x="594.89" y="296.31" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="611.65" y="328.47" font-size="9" fill="#600" text-anchor="middle">GPU2_hotspot_R2_2 16.8W</text>
+<rect x="634.00" y="296.31" width="44.69" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="656.34" y="328.47" font-size="9" fill="#600" text-anchor="middle">GPU2_hotspot_R2_3 28W</text>
+<rect x="684.28" y="296.31" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="701.04" y="328.47" font-size="9" fill="#600" text-anchor="middle">GPU2_hotspot_R2_4 16.8W</text>
+<rect x="728.97" y="296.31" width="33.52" height="58.31" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="745.73" y="328.47" font-size="9" fill="#600" text-anchor="middle">GPU2_hotspot_R2_5 16.8W</text>
+<rect x="518.91" y="315.63" width="16.76" height="128.75" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<rect x="777.01" y="315.63" width="16.76" height="128.75" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<rect x="270.77" y="221.54" width="83.14" height="11.05" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="312.34" y="230.07" font-size="9" fill="#600" text-anchor="middle">HBM1_PHY 4W</text>
+<rect x="254.10" y="206.08" width="116.50" height="14.55" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="312.34" y="216.36" font-size="9" fill="#600" text-anchor="middle">HBM1_TSV 2W</text>
+<rect x="393.40" y="221.54" width="83.14" height="11.05" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="434.97" y="230.07" font-size="9" fill="#600" text-anchor="middle">HBM2_PHY 4W</text>
+<rect x="376.72" y="206.08" width="116.50" height="14.55" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="434.97" y="216.36" font-size="9" fill="#600" text-anchor="middle">HBM2_TSV 2W</text>
+<rect x="270.77" y="527.40" width="83.14" height="11.05" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="312.34" y="535.93" font-size="9" fill="#600" text-anchor="middle">HBM3_PHY 4W</text>
+<rect x="254.10" y="539.37" width="116.50" height="14.55" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="312.34" y="549.64" font-size="9" fill="#600" text-anchor="middle">HBM3_TSV 2W</text>
+<rect x="393.40" y="527.40" width="83.14" height="11.05" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="434.97" y="535.93" font-size="9" fill="#600" text-anchor="middle">HBM4_PHY 4W</text>
+<rect x="376.72" y="539.37" width="116.50" height="14.55" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="434.97" y="549.64" font-size="9" fill="#600" text-anchor="middle">HBM4_TSV 2W</text>
+<rect x="553.46" y="221.54" width="83.14" height="11.05" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="595.03" y="230.07" font-size="9" fill="#600" text-anchor="middle">HBM5_PHY 4W</text>
+<rect x="536.78" y="206.08" width="116.50" height="14.55" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="595.03" y="216.36" font-size="9" fill="#600" text-anchor="middle">HBM5_TSV 2W</text>
+<rect x="676.09" y="221.54" width="83.14" height="11.05" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="717.66" y="230.07" font-size="9" fill="#600" text-anchor="middle">HBM6_PHY 4W</text>
+<rect x="659.41" y="206.08" width="116.50" height="14.55" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="717.66" y="216.36" font-size="9" fill="#600" text-anchor="middle">HBM6_TSV 2W</text>
+<rect x="553.46" y="527.40" width="83.14" height="11.05" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="595.03" y="535.93" font-size="9" fill="#600" text-anchor="middle">HBM7_PHY 4W</text>
+<rect x="536.78" y="539.37" width="116.50" height="14.55" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="595.03" y="549.64" font-size="9" fill="#600" text-anchor="middle">HBM7_TSV 2W</text>
+<rect x="676.09" y="527.40" width="83.14" height="11.05" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="717.66" y="535.93" font-size="9" fill="#600" text-anchor="middle">HBM8_PHY 4W</text>
+<rect x="659.41" y="539.37" width="116.50" height="14.55" fill="#e33" fill-opacity="0.6" stroke="#900" stroke-width="0.8"/>
+<text x="717.66" y="549.64" font-size="9" fill="#600" text-anchor="middle">HBM8_TSV 2W</text>
+<line x1="218.91" y1="698" x2="811.09" y2="698" stroke="#c33" stroke-width="1.2"/>
+<line x1="218.91" y1="694" x2="218.91" y2="702" stroke="#c33" stroke-width="1.2"/>
+<line x1="811.09" y1="694" x2="811.09" y2="702" stroke="#c33" stroke-width="1.2"/>
+<text x="515.00" y="691" font-size="11" fill="#c33" text-anchor="middle">interposer 53.0</text>
+<line x1="233.99" y1="720" x2="513.32" y2="720" stroke="#c33" stroke-width="1.2"/>
+<line x1="233.99" y1="716" x2="233.99" y2="724" stroke="#c33" stroke-width="1.2"/>
+<line x1="513.32" y1="716" x2="513.32" y2="724" stroke="#c33" stroke-width="1.2"/>
+<text x="373.66" y="713" font-size="11" fill="#c33" text-anchor="middle">GPU 25.0</text>
+<text x="96" y="746" font-size="12">x (mm)</text>
+<text x="18" y="380" font-size="12" transform="rotate(-90 18 380)">y (mm)</text>
+<text x="1035" y="746" font-size="10" fill="#777">horizontal 11.2 px/mm, vertical 7.6 px/mm</text>
+<rect x="1035" y="52" width="11" height="11" fill="rgb(215,215,200)" stroke="#333" stroke-width="0.3"/>
+<text x="1050" y="62" font-size="11">im_Mold  </text>
+<rect x="1035" y="68" width="11" height="11" fill="rgb(120,170,220)" stroke="#333" stroke-width="0.3"/>
+<text x="1050" y="78" font-size="11">im_Si  </text>
+</svg>

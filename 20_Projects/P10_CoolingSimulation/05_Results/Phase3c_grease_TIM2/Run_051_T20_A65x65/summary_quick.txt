@@ -1,0 +1,1 @@
+﻿Run_051_T20_A65x65: GPU_peak=73.20  GPU_min=36.32  HBM_base=58.69  model_min=20.22  (lid=2.0mm area=65.0x65.0)

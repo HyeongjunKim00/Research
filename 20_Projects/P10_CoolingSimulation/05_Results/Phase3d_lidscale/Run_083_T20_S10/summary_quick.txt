@@ -1,0 +1,1 @@
+﻿Run_083_T20_S10: GPU_peak=73.24  GPU_min=36.34  HBM_base=58.56  model_min=20.04  (lid=2.0mm foot=108.000x48.000)

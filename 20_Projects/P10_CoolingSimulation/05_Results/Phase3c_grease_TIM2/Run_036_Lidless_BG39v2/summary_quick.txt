@@ -1,0 +1,1 @@
+﻿Run_036_Lidless_BG39v2: GPU_peak=74.83  GPU_min=35.24  HBM_base=57.75  model_min=22.07  (lid=0mm area=lidless)

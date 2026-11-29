@@ -1,0 +1,599 @@
+IEDM 2025 Chen et al. - 2.5D baseline (Fig. 2), modified DRAM stack  SYMMETRY=none
+======================================================================
+boxes 517, powered 138, total 1068.0 W
+  GPU 414 W = 207.0 W uniform in BSPDN + BEOL_MXY blocks (207.0 W): 10 hotspots with power-density ratio 1:1:1.25:1:1 per row + 2 HBM-PHY (+-x) each at 0.5 x a small hotspot (NVLink removed)
+  hotspot power density: 
+  HBM per stack 30.0 W = base die 6.0 W (PHY 4.0 + TSV 2.0) + DRAM 2.0 W x 12
+
+DRAM stack unit (bottom to top): microbump 13 um / BEOL 3 um / Si 35 um (top die Si 103 um); no hybrid bonding
+
+heat blocks (each is a piece of a real layer, Block boundary with Total Power):
+  GPU1_hotspot_R1_1 x  15.35.. 18.35  y  26.45.. 34.15  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU1_BEOL
+  GPU1_hotspot_R1_2 x  19.35.. 22.35  y  26.45.. 34.15  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU1_BEOL
+  GPU1_hotspot_R1_3 x  22.85.. 26.85  y  26.45.. 34.15  z 0.511865..0.513265   4.00 x  7.70 mm   27.973 W  in GPU1_BEOL
+  GPU1_hotspot_R1_4 x  27.35.. 30.35  y  26.45.. 34.15  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU1_BEOL
+  GPU1_hotspot_R1_5 x  31.35.. 34.35  y  26.45.. 34.15  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU1_BEOL
+  GPU1_hotspot_R2_1 x  15.35.. 18.35  y  40.85.. 48.55  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU1_BEOL
+  GPU1_hotspot_R2_2 x  19.35.. 22.35  y  40.85.. 48.55  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU1_BEOL
+  GPU1_hotspot_R2_3 x  22.85.. 26.85  y  40.85.. 48.55  z 0.511865..0.513265   4.00 x  7.70 mm   27.973 W  in GPU1_BEOL
+  GPU1_hotspot_R2_4 x  27.35.. 30.35  y  40.85.. 48.55  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU1_BEOL
+  GPU1_hotspot_R2_5 x  31.35.. 34.35  y  40.85.. 48.55  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU1_BEOL
+  GPU1_hotspot_PHY_L x  12.55.. 14.05  y  29.00.. 46.00  z 0.511865..0.513265   1.50 x 17.00 mm    8.392 W  in GPU1_BEOL
+  GPU1_hotspot_PHY_R x  35.65.. 37.15  y  29.00.. 46.00  z 0.511865..0.513265   1.50 x 17.00 mm    8.392 W  in GPU1_BEOL
+  GPU2_hotspot_R1_1 x  40.65.. 43.65  y  26.45.. 34.15  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU2_BEOL
+  GPU2_hotspot_R1_2 x  44.65.. 47.65  y  26.45.. 34.15  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU2_BEOL
+  GPU2_hotspot_R1_3 x  48.15.. 52.15  y  26.45.. 34.15  z 0.511865..0.513265   4.00 x  7.70 mm   27.973 W  in GPU2_BEOL
+  GPU2_hotspot_R1_4 x  52.65.. 55.65  y  26.45.. 34.15  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU2_BEOL
+  GPU2_hotspot_R1_5 x  56.65.. 59.65  y  26.45.. 34.15  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU2_BEOL
+  GPU2_hotspot_R2_1 x  40.65.. 43.65  y  40.85.. 48.55  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU2_BEOL
+  GPU2_hotspot_R2_2 x  44.65.. 47.65  y  40.85.. 48.55  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU2_BEOL
+  GPU2_hotspot_R2_3 x  48.15.. 52.15  y  40.85.. 48.55  z 0.511865..0.513265   4.00 x  7.70 mm   27.973 W  in GPU2_BEOL
+  GPU2_hotspot_R2_4 x  52.65.. 55.65  y  40.85.. 48.55  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU2_BEOL
+  GPU2_hotspot_R2_5 x  56.65.. 59.65  y  40.85.. 48.55  z 0.511865..0.513265   3.00 x  7.70 mm   16.784 W  in GPU2_BEOL
+  GPU2_hotspot_PHY_L x  37.85.. 39.35  y  29.00.. 46.00  z 0.511865..0.513265   1.50 x 17.00 mm    8.392 W  in GPU2_BEOL
+  GPU2_hotspot_PHY_R x  60.95.. 62.45  y  29.00.. 46.00  z 0.511865..0.513265   1.50 x 17.00 mm    8.392 W  in GPU2_BEOL
+  HBM1_PHY         x  15.64.. 23.08  y  56.96.. 58.42  z 0.510000..0.515000   7.44 x  1.46 mm    4.000 W  in HBM1_BaseBEOL
+  HBM1_TSV         x  14.15.. 24.58  y  58.54.. 60.46  z 0.510000..0.515000  10.43 x  1.92 mm    2.000 W  in HBM1_BaseBEOL
+  HBM2_PHY         x  26.62.. 34.06  y  56.96.. 58.42  z 0.510000..0.515000   7.44 x  1.46 mm    4.000 W  in HBM2_BaseBEOL
+  HBM2_TSV         x  25.12.. 35.55  y  58.54.. 60.46  z 0.510000..0.515000  10.43 x  1.92 mm    2.000 W  in HBM2_BaseBEOL
+  HBM3_PHY         x  15.64.. 23.08  y  16.58.. 18.04  z 0.510000..0.515000   7.44 x  1.46 mm    4.000 W  in HBM3_BaseBEOL
+  HBM3_TSV         x  14.15.. 24.58  y  14.54.. 16.46  z 0.510000..0.515000  10.43 x  1.92 mm    2.000 W  in HBM3_BaseBEOL
+  HBM4_PHY         x  26.62.. 34.06  y  16.58.. 18.04  z 0.510000..0.515000   7.44 x  1.46 mm    4.000 W  in HBM4_BaseBEOL
+  HBM4_TSV         x  25.12.. 35.55  y  14.54.. 16.46  z 0.510000..0.515000  10.43 x  1.92 mm    2.000 W  in HBM4_BaseBEOL
+  HBM5_PHY         x  40.94.. 48.38  y  56.96.. 58.42  z 0.510000..0.515000   7.44 x  1.46 mm    4.000 W  in HBM5_BaseBEOL
+  HBM5_TSV         x  39.45.. 49.88  y  58.54.. 60.46  z 0.510000..0.515000  10.43 x  1.92 mm    2.000 W  in HBM5_BaseBEOL
+  HBM6_PHY         x  51.92.. 59.36  y  56.96.. 58.42  z 0.510000..0.515000   7.44 x  1.46 mm    4.000 W  in HBM6_BaseBEOL
+  HBM6_TSV         x  50.42.. 60.85  y  58.54.. 60.46  z 0.510000..0.515000  10.43 x  1.92 mm    2.000 W  in HBM6_BaseBEOL
+  HBM7_PHY         x  40.94.. 48.38  y  16.58.. 18.04  z 0.510000..0.515000   7.44 x  1.46 mm    4.000 W  in HBM7_BaseBEOL
+  HBM7_TSV         x  39.45.. 49.88  y  14.54.. 16.46  z 0.510000..0.515000  10.43 x  1.92 mm    2.000 W  in HBM7_BaseBEOL
+  HBM8_PHY         x  51.92.. 59.36  y  16.58.. 18.04  z 0.510000..0.515000   7.44 x  1.46 mm    4.000 W  in HBM8_BaseBEOL
+  HBM8_TSV         x  50.42.. 60.85  y  14.54.. 16.46  z 0.510000..0.515000  10.43 x  1.92 mm    2.000 W  in HBM8_BaseBEOL
+
+plan (mm)
+  laminate   75.0 x 75.0
+  interposer 53.0 x 57.0  at x 11.00..64.00  y 9.00..66.00
+  GPU        25.0 x 32.0  at x 12.35..37.35  y 21.50..53.50
+  base die   11.0 x 11.0  L x 13.88..24.85  R x 50.15..61.12   rows y 54.00..64.97, 10.03..21.00
+  DRAM die   10.97 x 10.97  centred on the base die (0.00 mm mold rim)
+  gaps: GPU-HBM 0.50, GPU die-die 0.30, HBM pair gap 1.00
+  TIM 53.0 x 57.0,  lid 75.0 x 75.0
+
+z (mm)
+  interposer top 0.4700,  base die top 0.5650,  die top 1.2450,  lid 1.5450..4.5450
+  HBM column 0.7750 = GPU column 0.9750 above the interposer BEOL
+
+cooling: lid top h = 15000 W/m2K, laminate bottom h = 200 W/m2K, ambient 45 degC
+  everything else adiabatic (domain boundary without a Wall)
+
+mesh: global max (0.25, 0.25, 0.25) mm, min gap (0.01, 0.01, 0.0001) mm
+  MeshBox_Die x 10.75..64.25 y 8.75..66.25 z 0.3350..1.3950  max (0.5, 0.5, 0.02) mm
+  about 0.97 M cells inside it (107 x 115 x 79)
+  thinnest layer 0.15 um (FEOL) -> one cell, aspect up to 3333
+
+pre-flight: no overlaps, mold fills the interposer volume exactly, split layers cover their footprint, power and stack heights check out, PHY faces the GPU on all four stacks (PHY_FACE = gpu)
+
+TYPE THESE IN BY HAND (number left, unit from the dropdown):
+  Thermal > Cool_Lid                 Heat Transfer Coeff    15000        w_per_m2kel
+  Thermal > Cool_Lid                 External Temperature   45           cel
+  Definitions > im_uBump             Thermal Conductivity   anisotropic  X 0.59, Y 0.59, Z 19.28
+  Definitions > im_BSPDN             Thermal Conductivity   anisotropic  X 83, Y 83, Z 71
+  Definitions > im_CuPillar          Thermal Conductivity   anisotropic  X 0.54, Y 0.54, Z 13.25
+
+stack (every box, bottom to top):
+  Substrate            z  0.000000 ..  0.300000 (0.300000)  xy  75.00 x  75.00  im_Laminate    
+  Interposer_CuPillar  z  0.300000 ..  0.370000 (0.070000)  xy  53.00 x  57.00  im_CuPillar    
+  Interposer_Si        z  0.370000 ..  0.465000 (0.095000)  xy  53.00 x  57.00  im_Si          
+  Interposer_BEOL      z  0.465000 ..  0.470000 (0.005000)  xy  53.00 x  57.00  im_Int_BEOL    
+  Mold_01              z  0.470000 ..  0.565000 (0.095000)  xy   1.35 x  57.00  im_Mold        
+  Mold_02              z  0.470000 ..  0.565000 (0.095000)  xy   1.52 x  12.50  im_Mold        
+  GPU1_uBump           z  0.470000 ..  0.510000 (0.040000)  xy  25.00 x  32.00  im_uBump       
+  Mold_03              z  0.470000 ..  0.565000 (0.095000)  xy   1.52 x  12.50  im_Mold        
+  Mold_04              z  0.470000 ..  0.565000 (0.095000)  xy  21.95 x   1.02  im_Mold        
+  HBM3_uBump           z  0.470000 ..  0.510000 (0.040000)  xy  10.97 x  10.97  im_uBump       
+  Mold_05              z  0.470000 ..  0.565000 (0.095000)  xy  21.95 x   0.50  im_Mold        
+  Mold_06              z  0.470000 ..  0.565000 (0.095000)  xy  21.95 x   0.50  im_Mold        
+  HBM1_uBump           z  0.470000 ..  0.510000 (0.040000)  xy  10.97 x  10.97  im_uBump       
+  Mold_07              z  0.470000 ..  0.565000 (0.095000)  xy  21.95 x   1.02  im_Mold        
+  HBM4_uBump           z  0.470000 ..  0.510000 (0.040000)  xy  10.97 x  10.97  im_uBump       
+  HBM2_uBump           z  0.470000 ..  0.510000 (0.040000)  xy  10.97 x  10.97  im_uBump       
+  Mold_08              z  0.470000 ..  0.565000 (0.095000)  xy   1.52 x  12.50  im_Mold        
+  Mold_09              z  0.470000 ..  0.565000 (0.095000)  xy   1.52 x  12.50  im_Mold        
+  Mold_10              z  0.470000 ..  0.565000 (0.095000)  xy   0.30 x  57.00  im_Mold        
+  Mold_11              z  0.470000 ..  0.565000 (0.095000)  xy   1.52 x  12.50  im_Mold        
+  GPU2_uBump           z  0.470000 ..  0.510000 (0.040000)  xy  25.00 x  32.00  im_uBump       
+  Mold_12              z  0.470000 ..  0.565000 (0.095000)  xy   1.52 x  12.50  im_Mold        
+  Mold_13              z  0.470000 ..  0.565000 (0.095000)  xy  21.95 x   1.02  im_Mold        
+  HBM7_uBump           z  0.470000 ..  0.510000 (0.040000)  xy  10.97 x  10.97  im_uBump       
+  Mold_14              z  0.470000 ..  0.565000 (0.095000)  xy  21.95 x   0.50  im_Mold        
+  Mold_15              z  0.470000 ..  0.565000 (0.095000)  xy  21.95 x   0.50  im_Mold        
+  HBM5_uBump           z  0.470000 ..  0.510000 (0.040000)  xy  10.97 x  10.97  im_uBump       
+  Mold_16              z  0.470000 ..  0.565000 (0.095000)  xy  21.95 x   1.02  im_Mold        
+  HBM8_uBump           z  0.470000 ..  0.510000 (0.040000)  xy  10.97 x  10.97  im_uBump       
+  HBM6_uBump           z  0.470000 ..  0.510000 (0.040000)  xy  10.97 x  10.97  im_uBump       
+  Mold_17              z  0.470000 ..  0.565000 (0.095000)  xy   1.52 x  12.50  im_Mold        
+  Mold_18              z  0.470000 ..  0.565000 (0.095000)  xy   1.52 x  12.50  im_Mold        
+  Mold_19              z  0.470000 ..  0.565000 (0.095000)  xy   1.35 x  57.00  im_Mold        
+  GPU1_BSPDN           z  0.510000 ..  0.511715 (0.001715)  xy  25.00 x  32.00  im_BSPDN       207.000 W
+  HBM3_BaseBEOL_01     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM1_BaseBEOL_01     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM3_BaseBEOL_02     z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   4.51  im_Base_BEOL   
+  HBM3_TSV             z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   1.92  im_Base_BEOL   2.000 W
+  HBM3_BaseBEOL_03     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM1_BaseBEOL_02     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM1_TSV             z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   1.92  im_Base_BEOL   2.000 W
+  HBM1_BaseBEOL_03     z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   4.51  im_Base_BEOL   
+  HBM3_BaseBEOL_04     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   0.12  im_Base_BEOL   
+  HBM3_PHY             z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   1.46  im_Base_BEOL   4.000 W
+  HBM3_BaseBEOL_05     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   2.96  im_Base_BEOL   
+  HBM1_BaseBEOL_04     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   2.96  im_Base_BEOL   
+  HBM1_PHY             z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   1.46  im_Base_BEOL   4.000 W
+  HBM1_BaseBEOL_05     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   0.12  im_Base_BEOL   
+  HBM3_BaseBEOL_06     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM1_BaseBEOL_06     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM3_BaseBEOL_07     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM1_BaseBEOL_07     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM4_BaseBEOL_01     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM2_BaseBEOL_01     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM4_BaseBEOL_02     z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   4.51  im_Base_BEOL   
+  HBM4_TSV             z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   1.92  im_Base_BEOL   2.000 W
+  HBM4_BaseBEOL_03     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM2_BaseBEOL_02     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM2_TSV             z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   1.92  im_Base_BEOL   2.000 W
+  HBM2_BaseBEOL_03     z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   4.51  im_Base_BEOL   
+  HBM4_BaseBEOL_04     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   0.12  im_Base_BEOL   
+  HBM4_PHY             z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   1.46  im_Base_BEOL   4.000 W
+  HBM4_BaseBEOL_05     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   2.96  im_Base_BEOL   
+  HBM2_BaseBEOL_04     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   2.96  im_Base_BEOL   
+  HBM2_PHY             z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   1.46  im_Base_BEOL   4.000 W
+  HBM2_BaseBEOL_05     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   0.12  im_Base_BEOL   
+  HBM4_BaseBEOL_06     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM2_BaseBEOL_06     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM4_BaseBEOL_07     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM2_BaseBEOL_07     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  GPU2_BSPDN           z  0.510000 ..  0.511715 (0.001715)  xy  25.00 x  32.00  im_BSPDN       207.000 W
+  HBM7_BaseBEOL_01     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM5_BaseBEOL_01     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM7_BaseBEOL_02     z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   4.51  im_Base_BEOL   
+  HBM7_TSV             z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   1.92  im_Base_BEOL   2.000 W
+  HBM7_BaseBEOL_03     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM5_BaseBEOL_02     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM5_TSV             z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   1.92  im_Base_BEOL   2.000 W
+  HBM5_BaseBEOL_03     z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   4.51  im_Base_BEOL   
+  HBM7_BaseBEOL_04     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   0.12  im_Base_BEOL   
+  HBM7_PHY             z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   1.46  im_Base_BEOL   4.000 W
+  HBM7_BaseBEOL_05     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   2.96  im_Base_BEOL   
+  HBM5_BaseBEOL_04     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   2.96  im_Base_BEOL   
+  HBM5_PHY             z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   1.46  im_Base_BEOL   4.000 W
+  HBM5_BaseBEOL_05     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   0.12  im_Base_BEOL   
+  HBM7_BaseBEOL_06     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM5_BaseBEOL_06     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM7_BaseBEOL_07     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM5_BaseBEOL_07     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM8_BaseBEOL_01     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM6_BaseBEOL_01     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM8_BaseBEOL_02     z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   4.51  im_Base_BEOL   
+  HBM8_TSV             z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   1.92  im_Base_BEOL   2.000 W
+  HBM8_BaseBEOL_03     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM6_BaseBEOL_02     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM6_TSV             z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   1.92  im_Base_BEOL   2.000 W
+  HBM6_BaseBEOL_03     z  0.510000 ..  0.515000 (0.005000)  xy  10.43 x   4.51  im_Base_BEOL   
+  HBM8_BaseBEOL_04     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   0.12  im_Base_BEOL   
+  HBM8_PHY             z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   1.46  im_Base_BEOL   4.000 W
+  HBM8_BaseBEOL_05     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   2.96  im_Base_BEOL   
+  HBM6_BaseBEOL_04     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   2.96  im_Base_BEOL   
+  HBM6_PHY             z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   1.46  im_Base_BEOL   4.000 W
+  HBM6_BaseBEOL_05     z  0.510000 ..  0.515000 (0.005000)  xy   7.44 x   0.12  im_Base_BEOL   
+  HBM8_BaseBEOL_06     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM6_BaseBEOL_06     z  0.510000 ..  0.515000 (0.005000)  xy   1.49 x   4.54  im_Base_BEOL   
+  HBM8_BaseBEOL_07     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  HBM6_BaseBEOL_07     z  0.510000 ..  0.515000 (0.005000)  xy   0.27 x  10.97  im_Base_BEOL   
+  GPU1_FEOL            z  0.511715 ..  0.511865 (0.000150)  xy  25.00 x  32.00  im_FEOL        
+  GPU2_FEOL            z  0.511715 ..  0.511865 (0.000150)  xy  25.00 x  32.00  im_FEOL        
+  GPU1_BEOL_01         z  0.511865 ..  0.513265 (0.001400)  xy   0.20 x  32.00  im_BEOL_MXY    
+  GPU1_BEOL_02         z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x   7.50  im_BEOL_MXY    
+  GPU1_hotspot_PHY_L   z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x  17.00  im_BEOL_MXY    8.392 W
+  GPU1_BEOL_03         z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x   7.50  im_BEOL_MXY    
+  GPU1_BEOL_04         z  0.511865 ..  0.513265 (0.001400)  xy   1.30 x  32.00  im_BEOL_MXY    
+  GPU1_BEOL_05         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU1_hotspot_R1_1    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU1_BEOL_06         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   6.70  im_BEOL_MXY    
+  GPU1_hotspot_R2_1    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU1_BEOL_07         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU1_BEOL_08         z  0.511865 ..  0.513265 (0.001400)  xy   1.00 x  32.00  im_BEOL_MXY    
+  GPU1_BEOL_09         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU1_hotspot_R1_2    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU1_BEOL_10         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   6.70  im_BEOL_MXY    
+  GPU1_hotspot_R2_2    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU1_BEOL_11         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU1_BEOL_12         z  0.511865 ..  0.513265 (0.001400)  xy   0.50 x  32.00  im_BEOL_MXY    
+  GPU1_BEOL_13         z  0.511865 ..  0.513265 (0.001400)  xy   4.00 x   4.95  im_BEOL_MXY    
+  GPU1_hotspot_R1_3    z  0.511865 ..  0.513265 (0.001400)  xy   4.00 x   7.70  im_BEOL_MXY    27.973 W
+  GPU1_BEOL_14         z  0.511865 ..  0.513265 (0.001400)  xy   4.00 x   6.70  im_BEOL_MXY    
+  GPU1_hotspot_R2_3    z  0.511865 ..  0.513265 (0.001400)  xy   4.00 x   7.70  im_BEOL_MXY    27.973 W
+  GPU1_BEOL_15         z  0.511865 ..  0.513265 (0.001400)  xy   4.00 x   4.95  im_BEOL_MXY    
+  GPU1_BEOL_16         z  0.511865 ..  0.513265 (0.001400)  xy   0.50 x  32.00  im_BEOL_MXY    
+  GPU1_BEOL_17         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU1_hotspot_R1_4    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU1_BEOL_18         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   6.70  im_BEOL_MXY    
+  GPU1_hotspot_R2_4    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU1_BEOL_19         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU1_BEOL_20         z  0.511865 ..  0.513265 (0.001400)  xy   1.00 x  32.00  im_BEOL_MXY    
+  GPU1_BEOL_21         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU1_hotspot_R1_5    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU1_BEOL_22         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   6.70  im_BEOL_MXY    
+  GPU1_hotspot_R2_5    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU1_BEOL_23         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU1_BEOL_24         z  0.511865 ..  0.513265 (0.001400)  xy   1.30 x  32.00  im_BEOL_MXY    
+  GPU1_BEOL_25         z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x   7.50  im_BEOL_MXY    
+  GPU1_hotspot_PHY_R   z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x  17.00  im_BEOL_MXY    8.392 W
+  GPU1_BEOL_26         z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x   7.50  im_BEOL_MXY    
+  GPU1_BEOL_27         z  0.511865 ..  0.513265 (0.001400)  xy   0.20 x  32.00  im_BEOL_MXY    
+  GPU2_BEOL_01         z  0.511865 ..  0.513265 (0.001400)  xy   0.20 x  32.00  im_BEOL_MXY    
+  GPU2_BEOL_02         z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x   7.50  im_BEOL_MXY    
+  GPU2_hotspot_PHY_L   z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x  17.00  im_BEOL_MXY    8.392 W
+  GPU2_BEOL_03         z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x   7.50  im_BEOL_MXY    
+  GPU2_BEOL_04         z  0.511865 ..  0.513265 (0.001400)  xy   1.30 x  32.00  im_BEOL_MXY    
+  GPU2_BEOL_05         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU2_hotspot_R1_1    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU2_BEOL_06         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   6.70  im_BEOL_MXY    
+  GPU2_hotspot_R2_1    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU2_BEOL_07         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU2_BEOL_08         z  0.511865 ..  0.513265 (0.001400)  xy   1.00 x  32.00  im_BEOL_MXY    
+  GPU2_BEOL_09         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU2_hotspot_R1_2    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU2_BEOL_10         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   6.70  im_BEOL_MXY    
+  GPU2_hotspot_R2_2    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU2_BEOL_11         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU2_BEOL_12         z  0.511865 ..  0.513265 (0.001400)  xy   0.50 x  32.00  im_BEOL_MXY    
+  GPU2_BEOL_13         z  0.511865 ..  0.513265 (0.001400)  xy   4.00 x   4.95  im_BEOL_MXY    
+  GPU2_hotspot_R1_3    z  0.511865 ..  0.513265 (0.001400)  xy   4.00 x   7.70  im_BEOL_MXY    27.973 W
+  GPU2_BEOL_14         z  0.511865 ..  0.513265 (0.001400)  xy   4.00 x   6.70  im_BEOL_MXY    
+  GPU2_hotspot_R2_3    z  0.511865 ..  0.513265 (0.001400)  xy   4.00 x   7.70  im_BEOL_MXY    27.973 W
+  GPU2_BEOL_15         z  0.511865 ..  0.513265 (0.001400)  xy   4.00 x   4.95  im_BEOL_MXY    
+  GPU2_BEOL_16         z  0.511865 ..  0.513265 (0.001400)  xy   0.50 x  32.00  im_BEOL_MXY    
+  GPU2_BEOL_17         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU2_hotspot_R1_4    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU2_BEOL_18         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   6.70  im_BEOL_MXY    
+  GPU2_hotspot_R2_4    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU2_BEOL_19         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU2_BEOL_20         z  0.511865 ..  0.513265 (0.001400)  xy   1.00 x  32.00  im_BEOL_MXY    
+  GPU2_BEOL_21         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU2_hotspot_R1_5    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU2_BEOL_22         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   6.70  im_BEOL_MXY    
+  GPU2_hotspot_R2_5    z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   7.70  im_BEOL_MXY    16.784 W
+  GPU2_BEOL_23         z  0.511865 ..  0.513265 (0.001400)  xy   3.00 x   4.95  im_BEOL_MXY    
+  GPU2_BEOL_24         z  0.511865 ..  0.513265 (0.001400)  xy   1.30 x  32.00  im_BEOL_MXY    
+  GPU2_BEOL_25         z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x   7.50  im_BEOL_MXY    
+  GPU2_hotspot_PHY_R   z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x  17.00  im_BEOL_MXY    8.392 W
+  GPU2_BEOL_26         z  0.511865 ..  0.513265 (0.001400)  xy   1.50 x   7.50  im_BEOL_MXY    
+  GPU2_BEOL_27         z  0.511865 ..  0.513265 (0.001400)  xy   0.20 x  32.00  im_BEOL_MXY    
+  GPU1_Bond            z  0.513265 ..  0.513765 (0.000500)  xy  25.00 x  32.00  im_BSPDN_Bond  
+  GPU2_Bond            z  0.513265 ..  0.513765 (0.000500)  xy  25.00 x  32.00  im_BSPDN_Bond  
+  GPU1_Carrier         z  0.513765 ..  1.445000 (0.931235)  xy  25.00 x  32.00  im_Si          
+  GPU2_Carrier         z  0.513765 ..  1.445000 (0.931235)  xy  25.00 x  32.00  im_Si          
+  HBM3_BaseSi          z  0.515000 ..  0.565000 (0.050000)  xy  10.97 x  10.97  im_Si          
+  HBM1_BaseSi          z  0.515000 ..  0.565000 (0.050000)  xy  10.97 x  10.97  im_Si          
+  HBM4_BaseSi          z  0.515000 ..  0.565000 (0.050000)  xy  10.97 x  10.97  im_Si          
+  HBM2_BaseSi          z  0.515000 ..  0.565000 (0.050000)  xy  10.97 x  10.97  im_Si          
+  HBM7_BaseSi          z  0.515000 ..  0.565000 (0.050000)  xy  10.97 x  10.97  im_Si          
+  HBM5_BaseSi          z  0.515000 ..  0.565000 (0.050000)  xy  10.97 x  10.97  im_Si          
+  HBM8_BaseSi          z  0.515000 ..  0.565000 (0.050000)  xy  10.97 x  10.97  im_Si          
+  HBM6_BaseSi          z  0.515000 ..  0.565000 (0.050000)  xy  10.97 x  10.97  im_Si          
+  Mold_20              z  0.565000 ..  1.245000 (0.680000)  xy   1.35 x  57.00  im_Mold        
+  Mold_21              z  0.565000 ..  1.245000 (0.680000)  xy   1.52 x  12.50  im_Mold        
+  Mold_22              z  0.565000 ..  1.245000 (0.680000)  xy   1.52 x  12.50  im_Mold        
+  Mold_23              z  0.565000 ..  1.245000 (0.680000)  xy  21.95 x   1.02  im_Mold        
+  HBM3_DRAM01_uBump    z  0.565000 ..  0.578000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  Mold_24              z  0.565000 ..  1.245000 (0.680000)  xy  21.95 x   0.50  im_Mold        
+  Mold_25              z  0.565000 ..  1.245000 (0.680000)  xy  21.95 x   0.50  im_Mold        
+  HBM1_DRAM01_uBump    z  0.565000 ..  0.578000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  Mold_26              z  0.565000 ..  1.245000 (0.680000)  xy  21.95 x   1.02  im_Mold        
+  HBM4_DRAM01_uBump    z  0.565000 ..  0.578000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM01_uBump    z  0.565000 ..  0.578000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  Mold_27              z  0.565000 ..  1.245000 (0.680000)  xy   1.52 x  12.50  im_Mold        
+  Mold_28              z  0.565000 ..  1.245000 (0.680000)  xy   1.52 x  12.50  im_Mold        
+  Mold_29              z  0.565000 ..  1.245000 (0.680000)  xy   0.30 x  57.00  im_Mold        
+  Mold_30              z  0.565000 ..  1.245000 (0.680000)  xy   1.52 x  12.50  im_Mold        
+  Mold_31              z  0.565000 ..  1.245000 (0.680000)  xy   1.52 x  12.50  im_Mold        
+  Mold_32              z  0.565000 ..  1.245000 (0.680000)  xy  21.95 x   1.02  im_Mold        
+  HBM7_DRAM01_uBump    z  0.565000 ..  0.578000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  Mold_33              z  0.565000 ..  1.245000 (0.680000)  xy  21.95 x   0.50  im_Mold        
+  Mold_34              z  0.565000 ..  1.245000 (0.680000)  xy  21.95 x   0.50  im_Mold        
+  HBM5_DRAM01_uBump    z  0.565000 ..  0.578000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  Mold_35              z  0.565000 ..  1.245000 (0.680000)  xy  21.95 x   1.02  im_Mold        
+  HBM8_DRAM01_uBump    z  0.565000 ..  0.578000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM01_uBump    z  0.565000 ..  0.578000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  Mold_36              z  0.565000 ..  1.245000 (0.680000)  xy   1.52 x  12.50  im_Mold        
+  Mold_37              z  0.565000 ..  1.245000 (0.680000)  xy   1.52 x  12.50  im_Mold        
+  Mold_38              z  0.565000 ..  1.245000 (0.680000)  xy   1.35 x  57.00  im_Mold        
+  HBM3_DRAM01_BEOL     z  0.578000 ..  0.581000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM01_BEOL     z  0.578000 ..  0.581000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM01_BEOL     z  0.578000 ..  0.581000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM01_BEOL     z  0.578000 ..  0.581000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM01_BEOL     z  0.578000 ..  0.581000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM01_BEOL     z  0.578000 ..  0.581000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM01_BEOL     z  0.578000 ..  0.581000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM01_BEOL     z  0.578000 ..  0.581000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM01_Si       z  0.581000 ..  0.616000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM01_Si       z  0.581000 ..  0.616000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM01_Si       z  0.581000 ..  0.616000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM01_Si       z  0.581000 ..  0.616000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM01_Si       z  0.581000 ..  0.616000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM01_Si       z  0.581000 ..  0.616000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM01_Si       z  0.581000 ..  0.616000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM01_Si       z  0.581000 ..  0.616000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM3_DRAM02_uBump    z  0.616000 ..  0.629000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM1_DRAM02_uBump    z  0.616000 ..  0.629000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM4_DRAM02_uBump    z  0.616000 ..  0.629000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM02_uBump    z  0.616000 ..  0.629000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM7_DRAM02_uBump    z  0.616000 ..  0.629000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM5_DRAM02_uBump    z  0.616000 ..  0.629000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM8_DRAM02_uBump    z  0.616000 ..  0.629000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM02_uBump    z  0.616000 ..  0.629000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM3_DRAM02_BEOL     z  0.629000 ..  0.632000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM02_BEOL     z  0.629000 ..  0.632000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM02_BEOL     z  0.629000 ..  0.632000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM02_BEOL     z  0.629000 ..  0.632000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM02_BEOL     z  0.629000 ..  0.632000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM02_BEOL     z  0.629000 ..  0.632000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM02_BEOL     z  0.629000 ..  0.632000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM02_BEOL     z  0.629000 ..  0.632000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM02_Si       z  0.632000 ..  0.667000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM02_Si       z  0.632000 ..  0.667000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM02_Si       z  0.632000 ..  0.667000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM02_Si       z  0.632000 ..  0.667000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM02_Si       z  0.632000 ..  0.667000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM02_Si       z  0.632000 ..  0.667000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM02_Si       z  0.632000 ..  0.667000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM02_Si       z  0.632000 ..  0.667000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM3_DRAM03_uBump    z  0.667000 ..  0.680000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM1_DRAM03_uBump    z  0.667000 ..  0.680000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM4_DRAM03_uBump    z  0.667000 ..  0.680000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM03_uBump    z  0.667000 ..  0.680000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM7_DRAM03_uBump    z  0.667000 ..  0.680000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM5_DRAM03_uBump    z  0.667000 ..  0.680000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM8_DRAM03_uBump    z  0.667000 ..  0.680000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM03_uBump    z  0.667000 ..  0.680000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM3_DRAM03_BEOL     z  0.680000 ..  0.683000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM03_BEOL     z  0.680000 ..  0.683000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM03_BEOL     z  0.680000 ..  0.683000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM03_BEOL     z  0.680000 ..  0.683000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM03_BEOL     z  0.680000 ..  0.683000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM03_BEOL     z  0.680000 ..  0.683000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM03_BEOL     z  0.680000 ..  0.683000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM03_BEOL     z  0.680000 ..  0.683000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM03_Si       z  0.683000 ..  0.718000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM03_Si       z  0.683000 ..  0.718000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM03_Si       z  0.683000 ..  0.718000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM03_Si       z  0.683000 ..  0.718000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM03_Si       z  0.683000 ..  0.718000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM03_Si       z  0.683000 ..  0.718000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM03_Si       z  0.683000 ..  0.718000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM03_Si       z  0.683000 ..  0.718000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM3_DRAM04_uBump    z  0.718000 ..  0.731000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM1_DRAM04_uBump    z  0.718000 ..  0.731000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM4_DRAM04_uBump    z  0.718000 ..  0.731000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM04_uBump    z  0.718000 ..  0.731000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM7_DRAM04_uBump    z  0.718000 ..  0.731000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM5_DRAM04_uBump    z  0.718000 ..  0.731000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM8_DRAM04_uBump    z  0.718000 ..  0.731000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM04_uBump    z  0.718000 ..  0.731000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM3_DRAM04_BEOL     z  0.731000 ..  0.734000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM04_BEOL     z  0.731000 ..  0.734000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM04_BEOL     z  0.731000 ..  0.734000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM04_BEOL     z  0.731000 ..  0.734000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM04_BEOL     z  0.731000 ..  0.734000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM04_BEOL     z  0.731000 ..  0.734000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM04_BEOL     z  0.731000 ..  0.734000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM04_BEOL     z  0.731000 ..  0.734000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM04_Si       z  0.734000 ..  0.769000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM04_Si       z  0.734000 ..  0.769000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM04_Si       z  0.734000 ..  0.769000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM04_Si       z  0.734000 ..  0.769000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM04_Si       z  0.734000 ..  0.769000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM04_Si       z  0.734000 ..  0.769000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM04_Si       z  0.734000 ..  0.769000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM04_Si       z  0.734000 ..  0.769000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM3_DRAM05_uBump    z  0.769000 ..  0.782000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM1_DRAM05_uBump    z  0.769000 ..  0.782000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM4_DRAM05_uBump    z  0.769000 ..  0.782000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM05_uBump    z  0.769000 ..  0.782000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM7_DRAM05_uBump    z  0.769000 ..  0.782000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM5_DRAM05_uBump    z  0.769000 ..  0.782000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM8_DRAM05_uBump    z  0.769000 ..  0.782000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM05_uBump    z  0.769000 ..  0.782000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM3_DRAM05_BEOL     z  0.782000 ..  0.785000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM05_BEOL     z  0.782000 ..  0.785000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM05_BEOL     z  0.782000 ..  0.785000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM05_BEOL     z  0.782000 ..  0.785000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM05_BEOL     z  0.782000 ..  0.785000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM05_BEOL     z  0.782000 ..  0.785000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM05_BEOL     z  0.782000 ..  0.785000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM05_BEOL     z  0.782000 ..  0.785000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM05_Si       z  0.785000 ..  0.820000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM05_Si       z  0.785000 ..  0.820000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM05_Si       z  0.785000 ..  0.820000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM05_Si       z  0.785000 ..  0.820000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM05_Si       z  0.785000 ..  0.820000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM05_Si       z  0.785000 ..  0.820000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM05_Si       z  0.785000 ..  0.820000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM05_Si       z  0.785000 ..  0.820000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM3_DRAM06_uBump    z  0.820000 ..  0.833000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM1_DRAM06_uBump    z  0.820000 ..  0.833000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM4_DRAM06_uBump    z  0.820000 ..  0.833000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM06_uBump    z  0.820000 ..  0.833000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM7_DRAM06_uBump    z  0.820000 ..  0.833000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM5_DRAM06_uBump    z  0.820000 ..  0.833000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM8_DRAM06_uBump    z  0.820000 ..  0.833000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM06_uBump    z  0.820000 ..  0.833000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM3_DRAM06_BEOL     z  0.833000 ..  0.836000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM06_BEOL     z  0.833000 ..  0.836000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM06_BEOL     z  0.833000 ..  0.836000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM06_BEOL     z  0.833000 ..  0.836000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM06_BEOL     z  0.833000 ..  0.836000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM06_BEOL     z  0.833000 ..  0.836000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM06_BEOL     z  0.833000 ..  0.836000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM06_BEOL     z  0.833000 ..  0.836000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM06_Si       z  0.836000 ..  0.871000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM06_Si       z  0.836000 ..  0.871000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM06_Si       z  0.836000 ..  0.871000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM06_Si       z  0.836000 ..  0.871000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM06_Si       z  0.836000 ..  0.871000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM06_Si       z  0.836000 ..  0.871000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM06_Si       z  0.836000 ..  0.871000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM06_Si       z  0.836000 ..  0.871000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM3_DRAM07_uBump    z  0.871000 ..  0.884000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM1_DRAM07_uBump    z  0.871000 ..  0.884000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM4_DRAM07_uBump    z  0.871000 ..  0.884000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM07_uBump    z  0.871000 ..  0.884000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM7_DRAM07_uBump    z  0.871000 ..  0.884000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM5_DRAM07_uBump    z  0.871000 ..  0.884000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM8_DRAM07_uBump    z  0.871000 ..  0.884000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM07_uBump    z  0.871000 ..  0.884000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM3_DRAM07_BEOL     z  0.884000 ..  0.887000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM07_BEOL     z  0.884000 ..  0.887000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM07_BEOL     z  0.884000 ..  0.887000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM07_BEOL     z  0.884000 ..  0.887000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM07_BEOL     z  0.884000 ..  0.887000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM07_BEOL     z  0.884000 ..  0.887000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM07_BEOL     z  0.884000 ..  0.887000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM07_BEOL     z  0.884000 ..  0.887000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM07_Si       z  0.887000 ..  0.922000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM07_Si       z  0.887000 ..  0.922000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM07_Si       z  0.887000 ..  0.922000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM07_Si       z  0.887000 ..  0.922000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM07_Si       z  0.887000 ..  0.922000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM07_Si       z  0.887000 ..  0.922000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM07_Si       z  0.887000 ..  0.922000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM07_Si       z  0.887000 ..  0.922000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM3_DRAM08_uBump    z  0.922000 ..  0.935000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM1_DRAM08_uBump    z  0.922000 ..  0.935000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM4_DRAM08_uBump    z  0.922000 ..  0.935000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM08_uBump    z  0.922000 ..  0.935000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM7_DRAM08_uBump    z  0.922000 ..  0.935000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM5_DRAM08_uBump    z  0.922000 ..  0.935000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM8_DRAM08_uBump    z  0.922000 ..  0.935000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM08_uBump    z  0.922000 ..  0.935000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM3_DRAM08_BEOL     z  0.935000 ..  0.938000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM08_BEOL     z  0.935000 ..  0.938000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM08_BEOL     z  0.935000 ..  0.938000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM08_BEOL     z  0.935000 ..  0.938000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM08_BEOL     z  0.935000 ..  0.938000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM08_BEOL     z  0.935000 ..  0.938000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM08_BEOL     z  0.935000 ..  0.938000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM08_BEOL     z  0.935000 ..  0.938000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM08_Si       z  0.938000 ..  0.973000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM08_Si       z  0.938000 ..  0.973000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM08_Si       z  0.938000 ..  0.973000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM08_Si       z  0.938000 ..  0.973000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM08_Si       z  0.938000 ..  0.973000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM08_Si       z  0.938000 ..  0.973000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM08_Si       z  0.938000 ..  0.973000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM08_Si       z  0.938000 ..  0.973000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM3_DRAM09_uBump    z  0.973000 ..  0.986000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM1_DRAM09_uBump    z  0.973000 ..  0.986000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM4_DRAM09_uBump    z  0.973000 ..  0.986000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM09_uBump    z  0.973000 ..  0.986000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM7_DRAM09_uBump    z  0.973000 ..  0.986000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM5_DRAM09_uBump    z  0.973000 ..  0.986000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM8_DRAM09_uBump    z  0.973000 ..  0.986000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM09_uBump    z  0.973000 ..  0.986000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM3_DRAM09_BEOL     z  0.986000 ..  0.989000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM09_BEOL     z  0.986000 ..  0.989000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM09_BEOL     z  0.986000 ..  0.989000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM09_BEOL     z  0.986000 ..  0.989000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM09_BEOL     z  0.986000 ..  0.989000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM09_BEOL     z  0.986000 ..  0.989000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM09_BEOL     z  0.986000 ..  0.989000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM09_BEOL     z  0.986000 ..  0.989000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM09_Si       z  0.989000 ..  1.024000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM09_Si       z  0.989000 ..  1.024000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM09_Si       z  0.989000 ..  1.024000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM09_Si       z  0.989000 ..  1.024000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM09_Si       z  0.989000 ..  1.024000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM09_Si       z  0.989000 ..  1.024000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM09_Si       z  0.989000 ..  1.024000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM09_Si       z  0.989000 ..  1.024000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM3_DRAM10_uBump    z  1.024000 ..  1.037000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM1_DRAM10_uBump    z  1.024000 ..  1.037000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM4_DRAM10_uBump    z  1.024000 ..  1.037000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM10_uBump    z  1.024000 ..  1.037000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM7_DRAM10_uBump    z  1.024000 ..  1.037000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM5_DRAM10_uBump    z  1.024000 ..  1.037000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM8_DRAM10_uBump    z  1.024000 ..  1.037000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM10_uBump    z  1.024000 ..  1.037000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM3_DRAM10_BEOL     z  1.037000 ..  1.040000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM10_BEOL     z  1.037000 ..  1.040000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM10_BEOL     z  1.037000 ..  1.040000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM10_BEOL     z  1.037000 ..  1.040000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM10_BEOL     z  1.037000 ..  1.040000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM10_BEOL     z  1.037000 ..  1.040000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM10_BEOL     z  1.037000 ..  1.040000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM10_BEOL     z  1.037000 ..  1.040000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM10_Si       z  1.040000 ..  1.075000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM10_Si       z  1.040000 ..  1.075000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM10_Si       z  1.040000 ..  1.075000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM10_Si       z  1.040000 ..  1.075000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM10_Si       z  1.040000 ..  1.075000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM10_Si       z  1.040000 ..  1.075000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM10_Si       z  1.040000 ..  1.075000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM10_Si       z  1.040000 ..  1.075000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM3_DRAM11_uBump    z  1.075000 ..  1.088000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM1_DRAM11_uBump    z  1.075000 ..  1.088000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM4_DRAM11_uBump    z  1.075000 ..  1.088000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM11_uBump    z  1.075000 ..  1.088000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM7_DRAM11_uBump    z  1.075000 ..  1.088000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM5_DRAM11_uBump    z  1.075000 ..  1.088000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM8_DRAM11_uBump    z  1.075000 ..  1.088000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM11_uBump    z  1.075000 ..  1.088000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM3_DRAM11_BEOL     z  1.088000 ..  1.091000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM11_BEOL     z  1.088000 ..  1.091000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM11_BEOL     z  1.088000 ..  1.091000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM11_BEOL     z  1.088000 ..  1.091000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM11_BEOL     z  1.088000 ..  1.091000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM11_BEOL     z  1.088000 ..  1.091000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM11_BEOL     z  1.088000 ..  1.091000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM11_BEOL     z  1.088000 ..  1.091000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM11_Si       z  1.091000 ..  1.126000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM11_Si       z  1.091000 ..  1.126000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM11_Si       z  1.091000 ..  1.126000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM11_Si       z  1.091000 ..  1.126000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM11_Si       z  1.091000 ..  1.126000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM11_Si       z  1.091000 ..  1.126000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM11_Si       z  1.091000 ..  1.126000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM11_Si       z  1.091000 ..  1.126000 (0.035000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM3_DRAM12_uBump    z  1.126000 ..  1.139000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM1_DRAM12_uBump    z  1.126000 ..  1.139000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM4_DRAM12_uBump    z  1.126000 ..  1.139000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM2_DRAM12_uBump    z  1.126000 ..  1.139000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM7_DRAM12_uBump    z  1.126000 ..  1.139000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM5_DRAM12_uBump    z  1.126000 ..  1.139000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM8_DRAM12_uBump    z  1.126000 ..  1.139000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM6_DRAM12_uBump    z  1.126000 ..  1.139000 (0.013000)  xy  10.97 x  10.97  im_MUF         
+  HBM3_DRAM12_BEOL     z  1.139000 ..  1.142000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM1_DRAM12_BEOL     z  1.139000 ..  1.142000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM4_DRAM12_BEOL     z  1.139000 ..  1.142000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM2_DRAM12_BEOL     z  1.139000 ..  1.142000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM7_DRAM12_BEOL     z  1.139000 ..  1.142000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM5_DRAM12_BEOL     z  1.139000 ..  1.142000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM8_DRAM12_BEOL     z  1.139000 ..  1.142000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM6_DRAM12_BEOL     z  1.139000 ..  1.142000 (0.003000)  xy  10.97 x  10.97  im_DRAM_BEOL   
+  HBM3_DRAM12_Si       z  1.142000 ..  1.245000 (0.103000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM1_DRAM12_Si       z  1.142000 ..  1.245000 (0.103000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM4_DRAM12_Si       z  1.142000 ..  1.245000 (0.103000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM2_DRAM12_Si       z  1.142000 ..  1.245000 (0.103000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM7_DRAM12_Si       z  1.142000 ..  1.245000 (0.103000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM5_DRAM12_Si       z  1.142000 ..  1.245000 (0.103000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM8_DRAM12_Si       z  1.142000 ..  1.245000 (0.103000)  xy  10.97 x  10.97  im_Si          2.000 W
+  HBM6_DRAM12_Si       z  1.142000 ..  1.245000 (0.103000)  xy  10.97 x  10.97  im_Si          2.000 W
+  TIM_HBM3             z  1.245000 ..  1.545000 (0.300000)  xy  10.97 x  10.97  im_TIM         
+  TIM_HBM1             z  1.245000 ..  1.545000 (0.300000)  xy  10.97 x  10.97  im_TIM         
+  TIM_HBM4             z  1.245000 ..  1.545000 (0.300000)  xy  10.97 x  10.97  im_TIM         
+  TIM_HBM2             z  1.245000 ..  1.545000 (0.300000)  xy  10.97 x  10.97  im_TIM         
+  TIM_HBM7             z  1.245000 ..  1.545000 (0.300000)  xy  10.97 x  10.97  im_TIM         
+  TIM_HBM5             z  1.245000 ..  1.545000 (0.300000)  xy  10.97 x  10.97  im_TIM         
+  TIM_HBM8             z  1.245000 ..  1.545000 (0.300000)  xy  10.97 x  10.97  im_TIM         
+  TIM_HBM6             z  1.245000 ..  1.545000 (0.300000)  xy  10.97 x  10.97  im_TIM         
+  TIM_GPU1             z  1.445000 ..  1.545000 (0.100000)  xy  25.00 x  32.00  im_TIM         
+  TIM_GPU2             z  1.445000 ..  1.545000 (0.100000)  xy  25.00 x  32.00  im_TIM         
+  HeatSpreader         z  1.545000 ..  4.545000 (3.000000)  xy  75.00 x  75.00  im_Lid         

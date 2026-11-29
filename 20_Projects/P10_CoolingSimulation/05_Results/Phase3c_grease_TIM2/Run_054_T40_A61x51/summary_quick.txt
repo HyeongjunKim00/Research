@@ -1,0 +1,1 @@
+﻿Run_054_T40_A61x51: GPU_peak=71.63  GPU_min=36.95  HBM_base=59.05  model_min=21.87  (lid=4.0mm area=61.0x51.0)

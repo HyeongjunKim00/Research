@@ -1,0 +1,1 @@
+﻿Run_088_T40_S08: GPU_peak=71.80  GPU_min=36.95  HBM_base=58.49  model_min=20.45  (lid=4.0mm foot=97.200x43.200)

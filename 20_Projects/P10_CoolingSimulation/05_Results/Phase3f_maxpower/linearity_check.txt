@@ -1,0 +1,7 @@
+Linearity verification (Phase 3f basis) -- [A] sim-measured 2026-11-12
+Identical geometry (lid 3mm 65x65 full-cover, BG39, bottom adiabatic), power scaled.
+Run_150_P1X:  GPU_peak=72.07  HBM_base=58.56   (GPU 414 W, HBM 40 W/stk  -> 574 W)
+Run_151_P2X:  GPU_peak=124.13 HBM_base=97.12   (GPU 828 W, HBM 80 W/stk  -> 1148 W)
+  GPU (T-20): 52.07 -> 104.13   ratio 2.000
+  HBM (T-20): 38.56 ->  77.12   ratio 2.000
+=> model is linear within solver tolerance; max-power chart computed analytically.

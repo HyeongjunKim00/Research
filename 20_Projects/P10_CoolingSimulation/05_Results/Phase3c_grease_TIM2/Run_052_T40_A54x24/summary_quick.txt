@@ -1,0 +1,1 @@
+﻿Run_052_T40_A54x24: GPU_peak=78.18  GPU_min=45.73  HBM_base=65.48  model_min=30.89  (lid=4.0mm area=54.0x24.0)

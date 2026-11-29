@@ -1,0 +1,1 @@
+﻿Run_048_T20_A54x24: GPU_peak=77.18  GPU_min=43.07  HBM_base=62.85  model_min=29.19  (lid=2.0mm area=54.0x24.0)
