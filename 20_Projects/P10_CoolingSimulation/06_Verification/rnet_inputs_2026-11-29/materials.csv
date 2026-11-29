@@ -1,0 +1,17 @@
+material,k_inplane_WmK,k_crossplane_WmK,crossplane_axis,anisotropic,n_blocks,script_line,example_blocks
+im_Lid,400.0,400.0,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,1,L109,HeatSpreader
+im_TIM,8.0,8.0,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,10,L110,TIM_HBM1; TIM_HBM2; TIM_HBM3; TIM_HBM4; TIM_HBM5; TIM_HBM6 ...(10 total)
+im_TIM2,8.0,8.0,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,1,L111,TIM_ColdPlate
+im_Si,140.0,140.0,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,107,L112,Interposer_Si; GPU1_Carrier; GPU2_Carrier; HBM1_BaseSi; HBM2_BaseSi; HBM3_BaseSi ...(107 total)
+im_DRAM_BEOL,0.85,0.85,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,96,L113,HBM1_DRAM01_BEOL; HBM2_DRAM01_BEOL; HBM3_DRAM01_BEOL; HBM4_DRAM01_BEOL; HBM5_DRAM01_BEOL; HBM6_DRAM01_BEOL ...(96 total)
+im_Base_BEOL,1.5,1.5,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,72,L114,HBM1_PHY; HBM2_PHY; HBM3_PHY; HBM4_PHY; HBM5_PHY; HBM6_PHY ...(72 total)
+im_uBump,0.59,19.28,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",yes,10,L115,GPU1_uBump; GPU2_uBump; HBM1_uBump; HBM2_uBump; HBM3_uBump; HBM4_uBump ...(10 total)
+im_BSPDN_Bond,1.4,1.4,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,2,L116,GPU1_Bond; GPU2_Bond
+im_BEOL_MXY,1.5,1.5,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,78,L117,GPU1_hotspot_R1_1; GPU2_hotspot_R1_1 ...(78 total)
+im_FEOL,7.9,7.9,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,2,L118,GPU1_FEOL; GPU2_FEOL
+im_BSPDN,83.0,71.0,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",yes,2,L119,GPU1_BSPDN; GPU2_BSPDN
+im_Int_BEOL,1.2,1.2,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,1,L120,Interposer_BEOL
+im_CuPillar,0.54,13.25,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",yes,1,L121,Interposer_CuPillar
+im_Laminate,13.0,13.0,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,1,L122,Substrate
+im_Mold,1.0,1.0,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,38,L123,Mold_01 ...(38 total)
+im_MUF,1.1,1.1,"Z (k_cross = Z; X=Y=k_inplane, per byhand_table L785)",no,96,L124,HBM1_DRAM01_uBump; HBM2_DRAM01_uBump; HBM3_DRAM01_uBump; HBM4_DRAM01_uBump; HBM5_DRAM01_uBump; HBM6_DRAM01_uBump ...(96 total)
